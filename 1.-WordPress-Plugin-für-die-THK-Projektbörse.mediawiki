@@ -11,9 +11,6 @@ Im Rahmen dieses Guided-Projects zur Neuauflage der Projekt- und Themenbörse<re
 === Lösungsansatz ===
 Dieser Umstand bringt nun die Unannehmlichkeit mit, dass der Dozent an zwei verschiedenen Stellen das gleiche Projekt einstellen muss. Hier setzt nun die Idee an, diesen Prozess zu vereinfachen und zu automatisieren. Ein Projekt soll mit möglichst wenig Aufwand von einem genutzten Content-Management-System in die Projektbörse übermittelt werden. Auch die andere Richtung (Projektbörse &rarr; CMS) soll möglich sein.
 
-
-[[https://image.de/bla.jpg]]
-
 == Analysephase ==
 === Probleme bei der Datenmigration ===
 An der TH werden viele verschiedene Systeme zur Datenhaltung verwendet was die Migration der Daten zur Herausforderung machen kann. Gründe dafür können die folgenden sein:
@@ -74,6 +71,43 @@ Die Idee aus Richtung des WordPress Plugins ist, dass man weiterhin mittels des 
 
 === WP REST API ===
 ==== Endpunkte ====
+In WordPress v4.7+ ist die REST-API standardmäßig aktiviert. In den WordPress Einstellungen unter dem Menüpunkt "Permalinks" kann der Benutzer auswählen, ob er "hübsche" oder Standardlinks zu seinen Beiträgen benutzen möchte.
+
+'''Standard Permalink:'''
+ http://example.com/?p=N
+Hierbei steht <code>N</code> für die Beitrags-ID.
+
+'''"Pretty Permalink":'''
+ http://example.com/2012/12/30/post-name
+Je nach Benutzereinstellung setzt sich der Link zu WordPress Beiträgen hier z.B. aus dem Beitragstitel und Beitragsdatum zusammen.
+
+Die Standard-Permalinks funktionieren immer, die "Pretty Permalinks" können je nach Webserver nicht- oder nur nach zusätzlicher Konfiguration<ref>Using Permalinks - Fixing Other Issues: https://codex.wordpress.org/Using_Permalinks#Fixing_Other_Issues</ref> funktionieren.
+
+Die Einstellungen der Art der Beitragslinks hat direkte Auswirkung auf die URL zu der WordPress API. Die folgende Tabelle stellt beispielhaft einige Endpunkte für eine lokale Installation für die verschiedenen Linktypen zusammen:
+
+{| style="text-align: center;"
+!
+!Standard
+!Pretty Permalinks
+|-
+!Einstigspunkt
+|[http://localhost/?rest_route=/]
+|[http://localhost/wp-json/]
+|-
+!Posts
+|[http://localhost/?rest_route=/wp/v2/posts/]
+|[http://localhost/wp-json/wp/v2/posts]
+|-
+!Kategorien
+|[http://localhost/?rest_route=/wp/v2/categories]
+|[http://localhost/wp-json/wp/v2/categories]
+|-
+!Tags
+|[http://localhost/?rest_route=/wp/v2/tags]
+|[http://localhost/wp-json/wp/v2/tags]
+|}
+
+
 Eine vollständige Liste aller verfügbaren Endpunkte ist [https://developer.wordpress.com/docs/api/ hier] einsehbar.
 <ref>Routes & Endpoints: https://developer.wordpress.org/rest-api/#routes-endpoints</ref>
 
