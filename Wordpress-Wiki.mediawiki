@@ -1,11 +1,11 @@
 Welcome to the projektboerse wiki!
 
-__TOC__
+__INHALTSVERZEICHNIS__
 
 == Überschrift 1 ==
 Hello <ref>Reference text http://www.google.de</ref>
 
-
+[[https://image.de/bla.jpg]]
 
 == Überschrift 2 ==
 Ich bekomme<sup>7</sup> zehn Mal mehr Traffic von [Google] [1] als von
