@@ -1,10 +1,14 @@
-Willkommen auf der Wiki-Seite zum Praxisprojekt "Datenmigration zwischen WordPress und der neuen Projekt- und Themenbörse der TH Köln".
-Hier werden die funktionalen- und technischen Details des WordPress Plugin erörtert.
+Willkommen auf der Wiki-Seite zum Praxisprojekt "Datenmigration zwischen WordPress und der neuen Projekt- und Themenbörse der TH Köln". Hier werden die funktionalen- und technischen Details des WordPress Plugin erörtert.
 
 __INHALTSVERZEICHNIS__
 
 == Hintergrund und Motivation ==
-Im Rahmen eines Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> an der TH Köln
+=== Problemstellung ===
+Die Projektbörse die sich an der TH Köln bisher im Produktiveinsatz befand, wurde nur wenig genutzt. Die Gründe dafür zu analysieren und eine neue, verbesserte Version dieser Projektbörse zu erstellen ist aktuell Gegenstand eines "Guided Project" im Master Studiengang.
+
+Im Rahmen dieses Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> konnte durch Befragung verschiedener Dozenten festgestellt werden, dass unter anderem ein Grund für die Unbeliebtheit der alten Projektbörse der Umstand ist, dass Dozenten befürchten, dass der Bezug des von ihnen angebotenen Projektes zur eigenen Person leidet- bzw. verloren geht, wenn dieses nur auf der zentralen Projektbörse veröffentlicht wird. Es wurde der Wunsch geäußert, dass ein Projekt auch noch zusätzlich auf der Webseite des jeweiligen Dozenten veröffentlicht werden soll, welche üblicherweise durch das Content-Management_System "WordPress" realisiert wird, welches für Dozenten auf TH Servern gehostet wird.
+
+Dieser Umstand bringt nun die Unannehmlichkeit mit, dass der Dozent an zwei verschiedenen Stellen das gleiche Projekt einstellen muss. Hier setzt nun die Idee an, dieses Prozess zu vereinfachen und zu automatisieren.
 
 [[https://image.de/bla.jpg]]
 
