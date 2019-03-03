@@ -8,12 +8,13 @@ Die Projektbörse die sich an der TH Köln bisher im Produktiveinsatz befand, wu
 
 Im Rahmen dieses Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> konnte durch Befragung verschiedener Dozenten festgestellt werden, dass unter anderem ein Grund für die Unbeliebtheit der alten Projektbörse der Umstand ist, dass Dozenten befürchten, dass der Bezug des von ihnen angebotenen Projektes zur eigenen Person leidet- bzw. verloren geht, wenn dieses nur auf der zentralen Projektbörse veröffentlicht wird. Es wurde der Wunsch geäußert, dass ein Projekt auch noch zusätzlich auf der Webseite des jeweiligen Dozenten veröffentlicht werden soll, welche üblicherweise durch das Content-Management-System "WordPress" realisiert wird, welches für Dozenten auf TH Servern gehostet wird.
 
-=== Lösungsansatz: WordPress Plugin ===
+=== Lösungsansatz: WordPress-Plugin ===
 Dieser Umstand bringt nun die Unannehmlichkeit mit, dass der Dozent an zwei verschiedenen Stellen das gleiche Projekt einstellen muss. Hier setzt nun die Idee an, diesen Prozess zu vereinfachen und zu automatisieren.
 
-Da WordPress eine umfangreiche Unterstützung für Plugins bietet<ref>WordPress Plugin Handbook: https://developer.wordpress.org/plugins/</ref>, soll nun die Erstellung von als Projekt ausgezeichneten Beiträgen durch ein solches Plugin ermöglicht werden. Die Datenübertragung erfolgt über eine REST Schnittstelle.
+Da WordPress eine umfangreiche Unterstützung für Plugins<ref name="bla">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> bietet, soll nun die Erstellung von als Projekt ausgezeichneten Beiträgen durch ein solches Plugin ermöglicht werden. Die Datenübertragung erfolgt über REST-Schnittstellen im JSON-Format.
 
-Die Idee aus Richtung des WordPress Plugins
+Die Idee aus Richtung des WordPress Plugins ist, dass man weiterhin mittels des gewohnten WordPress-Beitrags-Editors normale Beiträge (Posts) für alle Beiträge die keine Projekte darstellen, erstellen kann. <br />Erstellt der Benutzer jedoch einen Beitrag, der ein Projekt beschreiben soll, so kann er diesen als "Projekt" auszeichnen. Als Projekt ausgezeichnete Beiträge können neben den von normalen Beiträgen gewohnten Eigenschaften wie "Titel" und "Inhalt" auch noch weitere, ganz individuelle Metadaten besitzen (denkbar wären etwa Attribute wie "Projektstatus", "Start-/Enddatum", "Modulzugehörigkeit", "Teilnehmerzahl" etc.). <br />
+Diese Projektbeiträge werden nicht nur in die WordPress Beitragsdatenbank aufgenommen, sondern werden auch automatisch per REST-Aufruf an die entsprechende Schnittstelle der Projektbörse gesendet, wo das Projekt dann hinzugefügt wird.
 
 [[https://image.de/bla.jpg]]
 
