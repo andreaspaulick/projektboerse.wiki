@@ -53,21 +53,31 @@ Durch Umfragen haben sich hauptsächlich folgende genutzte Datenhaltungssysteme 
 |    ?
 |}
 
-=== WordPress ===
+==== WordPress ====
 WordPress ist ein kostenloses Werkzeug (ein sogenanntes "Content-Management-System") welches sich unter anderem für die Erstellung von Blogs, Webseiten, Fotoblogs und Business-Webseiten eignet.<ref>https://de.wordpress.org/about/features/</ref>
 Es bietet ein umfangreiches Plugin-System<ref name="wordpress_plugins">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> und ist gut anpassbar. Seit der Version 4.7 ist die REST-API fester Bestandteil von WordPress (vorher nur über Plugin möglich).<ref>WordPress 4.7 "Vaughan": https://wordpress.org/news/2016/12/vaughan/</ref>
 
-=== Ilias ===
+==== Ilias ====
 TODO
 
-=== PSSO ===
+==== PSSO ====
 TODO
+
+=== Auswahl des geeigneten Systems ===
+Aufgrund der hohen Nutzungsrate, der Open-Source-Lizens, der Möglichkeit die Programmfunktionalität durch Plugins zu erweitern, sowie dem Umstand, dass in einem zeitlich begrenzten Praxisprojekt nicht alle Systeme berücksichtigt werden können, habe ich mich hier nach Rücksprache mit meinem betreuenden Professor auf die Entwicklung einer geeigneten Softwarelösung für '''WordPress''' beschränkt.
 
 == Analyse des WordPress Ökosystem ==
-=== Grundidee ===
+=== Projekt Grundidee ===
 Da WordPress eine umfangreiche Unterstützung für Plugins<ref name="wordpress_plugins">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> bietet, soll nun die Erstellung von als Projekt ausgezeichneten Beiträgen durch ein solches Plugin ermöglicht werden. Die Datenübertragung erfolgt über REST-Schnittstellen im JSON-Format.
 
 Die Idee aus Richtung des WordPress Plugins ist, dass man weiterhin mittels des gewohnten WordPress-Beitrags-Editors normale Beiträge (Posts) für alle Beiträge die keine Projekte darstellen, erstellen kann. Erstellt der Benutzer jedoch einen Beitrag, der ein Projekt beschreiben soll, so kann er diesen als "Projekt" auszeichnen. Als Projekt ausgezeichnete Beiträge können neben den von normalen Beiträgen gewohnten Eigenschaften wie "Titel" und "Inhalt" auch noch weitere, ganz individuelle Metadaten besitzen (denkbar wären etwa Attribute wie "Projektstatus", "Start-/Enddatum", "Modulzugehörigkeit", "Teilnehmerzahl" etc.). Diese Projektbeiträge werden nicht nur in die WordPress Beitragsdatenbank aufgenommen, sondern werden auch zusätzlich automatisch per REST-Aufruf an die entsprechende Schnittstelle der Projektbörse gesendet, wo das Projekt dann hinzugefügt wird.
+
+=== WP REST API ===
+==== Endpunkte ====
+Eine vollständige Liste aller verfügbaren Endpunkte ist [https://developer.wordpress.com/docs/api/ hier] einsehbar.
+<ref>Routes & Endpoints: https://developer.wordpress.org/rest-api/#routes-endpoints</ref>
+
+==== Authentifizierung ====
 
 == Implementierung ==
 
