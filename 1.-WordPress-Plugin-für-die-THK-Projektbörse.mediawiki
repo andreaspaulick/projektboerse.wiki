@@ -1,4 +1,5 @@
-Welcome to the projektboerse wiki!
+Willkommen auf der Wiki-Seite zum Praxisprojekt "Datenmigration zwischen WordPress und der neuen Projekt- und Themenbörse der TH Köln".
+Hier werden die funktionalen- und technischen Details des WordPress Plugin erörtert.
 
 __INHALTSVERZEICHNIS__
 
