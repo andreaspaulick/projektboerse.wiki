@@ -4,18 +4,70 @@ __INHALTSVERZEICHNIS__
 
 == Hintergrund und Motivation ==
 === Problemstellung ===
-Die Projektbörse die sich an der TH Köln bisher im Produktiveinsatz befand, wurde nur wenig genutzt. Die Gründe dafür zu analysieren und eine neue, verbesserte Version dieser Projektbörse zu erstellen ist aktuell Gegenstand eines "Guided Project" im Master Studiengang.
+Die ursprüngliche Projektbörse die sich an der TH Köln bisher im Produktiveinsatz befand und über die Dozenten diverse Projekte (Informatikprojekte, Praxisprojekte, Bachelor- und Masterarbeiten) für interessierte Studenten anbieten können, wurde nur wenig genutzt. Die Gründe dafür zu analysieren und eine neue, verbesserte Version dieser Projektbörse zu erstellen ist aktuell Gegenstand eines "Guided Project" im Master Studiengang.
 
-Im Rahmen dieses Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> konnte durch Befragung verschiedener Dozenten festgestellt werden, dass unter anderem ein Grund für die Unbeliebtheit der alten Projektbörse der Umstand ist, dass Dozenten befürchten, dass der Bezug des von ihnen angebotenen Projektes zur eigenen Person leidet- bzw. verloren geht, wenn dieses nur auf der zentralen Projektbörse veröffentlicht wird. Es wurde der Wunsch geäußert, dass ein Projekt auch noch zusätzlich auf der Webseite des jeweiligen Dozenten veröffentlicht werden soll, welche üblicherweise durch das Content-Management-System "WordPress" realisiert wird, welches für Dozenten auf TH Servern gehostet wird.
+Im Rahmen dieses Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> konnte durch Befragung verschiedener Dozenten festgestellt werden, dass unter anderem ein Grund für die Unbeliebtheit der alten Projektbörse der Umstand ist, dass Dozenten befürchten, dass der Bezug des von ihnen angebotenen Projektes zur eigenen Person leidet- bzw. verloren geht, wenn dieses nur auf der zentralen Projektbörse veröffentlicht wird. Es wurde der Wunsch geäußert, dass das Projekt auch noch zusätzlich auf der Webseite des jeweiligen Dozenten oder anderen System der TH Köln (z.B. Ilias) veröffentlicht werden soll.
 
-=== Lösungsansatz: WordPress-Plugin ===
-Dieser Umstand bringt nun die Unannehmlichkeit mit, dass der Dozent an zwei verschiedenen Stellen das gleiche Projekt einstellen muss. Hier setzt nun die Idee an, diesen Prozess zu vereinfachen und zu automatisieren.
+=== Lösungsansatz ===
+Dieser Umstand bringt nun die Unannehmlichkeit mit, dass der Dozent an zwei verschiedenen Stellen das gleiche Projekt einstellen muss. Hier setzt nun die Idee an, diesen Prozess zu vereinfachen und zu automatisieren. Ein Projekt soll mit möglichst wenig Aufwand von einem genutzten Content-Management-System in die Projektbörse übermittelt werden. Auch die andere Richtung (Projektbörse &rarr; CMS) soll möglich sein.
 
-Da WordPress eine umfangreiche Unterstützung für Plugins<ref name="bla">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> bietet, soll nun die Erstellung von als Projekt ausgezeichneten Beiträgen durch ein solches Plugin ermöglicht werden. Die Datenübertragung erfolgt über REST-Schnittstellen im JSON-Format.
-
-Die Idee aus Richtung des WordPress Plugins ist, dass man weiterhin mittels des gewohnten WordPress-Beitrags-Editors normale Beiträge (Posts) für alle Beiträge die keine Projekte darstellen, erstellen kann. Erstellt der Benutzer jedoch einen Beitrag, der ein Projekt beschreiben soll, so kann er diesen als "Projekt" auszeichnen. Als Projekt ausgezeichnete Beiträge können neben den von normalen Beiträgen gewohnten Eigenschaften wie "Titel" und "Inhalt" auch noch weitere, ganz individuelle Metadaten besitzen (denkbar wären etwa Attribute wie "Projektstatus", "Start-/Enddatum", "Modulzugehörigkeit", "Teilnehmerzahl" etc.). Diese Projektbeiträge werden nicht nur in die WordPress Beitragsdatenbank aufgenommen, sondern werden auch zusätzlich automatisch per REST-Aufruf an die entsprechende Schnittstelle der Projektbörse gesendet, wo das Projekt dann hinzugefügt wird.
 
 [[https://image.de/bla.jpg]]
+
+== Analysephase ==
+=== Probleme bei der Datenmigration ===
+An der TH werden viele verschiedene Systeme zur Datenhaltung verwendet was die Migration der Daten zur Herausforderung machen kann. Gründe dafür können die folgenden sein:
+
+* Datenredundanzen: Zentrale Datenhaltung existiert nur bedingt
+* sich ändernde Schnittstellen
+* Schnittstellendaten sind nicht notwendigerweise uniform (JSON, HTML, XML etc.)
+* ein System welches die Migration der Daten übernimmt sollte "Out Of The Box" funktionieren
+** keine/wenige zusätzliche Abhängigkeiten (lose Kopplung)
+** Notwendigkeit der Installation zusätzlicher Software verringert die Akzeptanz
+* die Anpassung von Open-Source-Systemen kann aufwendig sein
+* Proprietäre Software kann gegebenenfalls nicht zur Verwendung angepasst werden
+* Autorisierung
+** es gibt viele verschiedene Autorisierungsarten
+** inkompatible- bzw. nicht unterstützte Autorisierungsarten zwischen zwei Systemen
+** zum Praxisprojektstart unklare Autorisierungssituation der Projektbörse
+** die Softwaresicherheit ist ein sehr umfangreiches Thema in der Informatik, Implementierungen sind mitunter aufwendig
+
+=== An der TH genutzten Systeme ===
+Durch Umfragen haben sich hauptsächlich folgende genutzte Datenhaltungssysteme an der TH Köln herauskristallisiert:
+
+{| style="text-align: center;"
+!System
+!Art
+!Erweiterbar
+|-
+|WordPress
+|Open Source
+|Ja (Plugins)
+|-
+|Ilias
+|Open Source
+|    ?
+|-
+|PSSO
+|Proprietär 
+|    ?
+|}
+
+=== WordPress ===
+WordPress ist ein kostenloses Werkzeug (ein sogenanntes "Content-Management-System") welches sich unter anderem für die Erstellung von Blogs, Webseiten, Fotoblogs und Business-Webseiten eignet.<ref>https://de.wordpress.org/about/features/</ref>
+Es bietet ein umfangreiches Plugin-System<ref name="wordpress_plugins">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> und ist gut anpassbar. Seit der Version 4.7 ist die REST-API fester Bestandteil von WordPress (vorher nur über Plugin möglich).<ref>WordPress 4.7 "Vaughan": https://wordpress.org/news/2016/12/vaughan/</ref>
+
+=== Ilias ===
+TODO
+
+=== PSSO ===
+TODO
+
+== Analyse des WordPress Ökosystem ==
+=== Grundidee ===
+Da WordPress eine umfangreiche Unterstützung für Plugins<ref name="wordpress_plugins">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> bietet, soll nun die Erstellung von als Projekt ausgezeichneten Beiträgen durch ein solches Plugin ermöglicht werden. Die Datenübertragung erfolgt über REST-Schnittstellen im JSON-Format.
+
+Die Idee aus Richtung des WordPress Plugins ist, dass man weiterhin mittels des gewohnten WordPress-Beitrags-Editors normale Beiträge (Posts) für alle Beiträge die keine Projekte darstellen, erstellen kann. Erstellt der Benutzer jedoch einen Beitrag, der ein Projekt beschreiben soll, so kann er diesen als "Projekt" auszeichnen. Als Projekt ausgezeichnete Beiträge können neben den von normalen Beiträgen gewohnten Eigenschaften wie "Titel" und "Inhalt" auch noch weitere, ganz individuelle Metadaten besitzen (denkbar wären etwa Attribute wie "Projektstatus", "Start-/Enddatum", "Modulzugehörigkeit", "Teilnehmerzahl" etc.). Diese Projektbeiträge werden nicht nur in die WordPress Beitragsdatenbank aufgenommen, sondern werden auch zusätzlich automatisch per REST-Aufruf an die entsprechende Schnittstelle der Projektbörse gesendet, wo das Projekt dann hinzugefügt wird.
 
 == Implementierung ==
 
