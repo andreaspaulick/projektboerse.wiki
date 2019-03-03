@@ -1,0 +1,23 @@
+Welcome to the projektboerse wiki!
+
+__TOC__
+
+== Überschrift 1 ==
+Hello <ref>Reference text http://www.google.de</ref>
+
+
+
+== Überschrift 2 ==
+Ich bekomme<sup>7</sup> zehn Mal mehr Traffic von [Google] [1] als von
+[Yahoo] [2] oder [MSN] <ref>Blablabla</ref>
+
+<ref>{{Literatur |Titel=Tafel-Lieder für die im Jahre 1827 gestiftete Schach-Gesellschaft. Verfasst von einigen wohlgesinnten Mitgliedern |Verlag=C. F. Brettschneider |Datum=1832 |Online={{Google Buch |BuchID=f_5dAAAAcAAJ |Seite=4}} |Seiten=4}}</ref>
+
+
+== Überschrift 3 ==
+
+
+== Überschrift 4 ==
+
+== Einzelnachweise ==
+<references/>
