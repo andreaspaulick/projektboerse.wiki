@@ -2,12 +2,12 @@ Welcome to the projektboerse wiki!
 
 __INHALTSVERZEICHNIS__
 
-== Überschrift 1 ==
-Hello <ref>Reference text http://www.google.de</ref>
+== Hintergrund und Motivation ==
+Im Rahmen eines Guided-Projects zur Neuauflage der Projekt- und Themenbörse<ref>Projekt- und Themenbörse an der TH Köln: https://blogs.gm.fh-koeln.de/bente/forschung-entwicklung/projektboerse-des-campus-gummersbach/</ref> an der TH Köln
 
 [[https://image.de/bla.jpg]]
 
-== Überschrift 2 ==
+== Technisches ==
 Ich bekomme<sup>7</sup> zehn Mal mehr Traffic von [Google] [1] als von
 [Yahoo] [2] oder [MSN] <ref>Blablabla</ref>
 
@@ -18,6 +18,8 @@ Ich bekomme<sup>7</sup> zehn Mal mehr Traffic von [Google] [1] als von
 
 
 == Überschrift 4 ==
+
+Hello <ref>Reference text http://www.google.de</ref>
 
 == Einzelnachweise ==
 <references/>
