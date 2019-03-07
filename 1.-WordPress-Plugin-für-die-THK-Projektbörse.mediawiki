@@ -111,7 +111,21 @@ Die Einstellungen der Art der Beitragslinks hat direkte Auswirkung auf die URL z
 
 Eine vollständige Liste aller verfügbaren Endpunkte ist [https://developer.wordpress.com/docs/api/ hier] einsehbar.
 
-==== Authentifizierung ====
+=== WordPress Authentifizierungsarten ===
+Um über die WordPress API kritische Anfragen (z.B. POST, DELETE etc.) auszuführen, muss sich der Nutzer- bzw. der Klient vor WordPress authentifizieren.
+WordPress unterstützt im Auslieferungszustand nur die Cookie-Authentifizierung<ref>https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/#cookie-authentication</ref>, es können jedoch mehrere, verschiedene Authentifizierungsmechanismen über das Plugin-System hinzugefügt werden, welche autorisierte Zugriffe auf die API ermöglichen.
+
+Nachfolgend seien hier die wichtigsten Autorisierung-Mechanismen genannt:
+
+==== Authentifizierungsplugin: JSON Basic Authentication ====
+Dieses Plugin wird von dem WordPress API Team zu Verfügung gestellt und ermöglicht die Standardautorisierung. Hierbei werden die WordPress-Zugangsdaten (Name, Passwort) bei jeder Anfrage im Header als Base64-String übermittelt. Diese Art der Autorisierung ist jedoch außerhalb von SSL-Verbindungen nicht sicher, und daher ist von einem Einsatz in Produktivumgebungen dringend abzuraten.
+
+[https://github.com/WP-API/Basic-Auth Link: Basic Auth Plugin]
+
+==== Authentifizierungsplugin: OAuth 1.0a ====
+Dieses Plugin wird ebenfalls vom WordPress Team bereitgestellt. Es ermöglicht einen Zugriff auf die geschützten Serverbereiche über ein Zugangstoken, welches über einen wechselseitigen (Server-Client) Autorisierungsfluss generiert wird. Dieses Zugangstoken kann im Header jeder Anfrage übermittelt werden.
+
+[https://wordpress.org/plugins/rest-api-oauth1/ Link: OAuth 1.0a Plugin]
 
 == Implementierung ==
 
