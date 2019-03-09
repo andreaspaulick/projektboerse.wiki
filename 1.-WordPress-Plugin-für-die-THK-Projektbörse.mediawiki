@@ -174,6 +174,7 @@ TODO
 [https://wordpress.org/plugins/daggerhart-openid-connect-generic/ Link]
 
 == Implementierung ==
+=== API Aufruf nach Beitragsveröffentlichung ===
 Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Aktion wird wie durch die Funktion <code>add_action</code> ausgelöst:
  function post_published_api_call( $ID, $post) {
      // do something ...
@@ -207,6 +208,73 @@ und sendet das JSON letztendlich mittels der WP-Funktion <code>wp_remote_post()<
                 'body' => $json_post,
                 'method' => 'POST'
             ));
+
+=== Projekt-Metadaten erfassen ===
+Projekte zeichnen sich durch bestimmte Eigenschaften aus. Manche Teilen Sie sich mit normalen WordPress-Beiträgen (z.B. "Titel", "Inhalt" und "Status"), andere wiederum sind eher Projektspezifisch (z.B. "Teilnehmerzahl", "Starttermin", "Modul", "Studiengang" etc.).
+Da WordPress die Anforderung an TH-Projektbeiträge nicht unterstützt, werden die zusätzlichen Anforderungen hier durch sogenannte Metaboxen realisiert. Metaboxen können den eigenen Anforderungen nach modelliert werden. Der Vorteil von Metaboxen ist, dass die PHP-Kerndateien wie zum Beispiel der Beitragseditor nicht verändern werden muss. Metaboxen können in verschiedene Bereiche der Benutzeroberfläche eingefügt werden.
+
+Eine Metabox definieren:
+ function pb_wporg_add_custom_box()
+ {
+     $screens = ['post', 'wporg_cpt'];         // Defines on what screens the Metaboxes are shown
+     foreach ($screens as $screen) {
+         add_meta_box(
+             'studiengang_wporg_box_id',       // Unique ID
+             'THK Projektbörse: Projektdaten', // Box title
+             'pb_custom_box_html',             // Content callback, must be of type callable
+             $screen                           // Post type
+         );
+     }
+ }
+ add_action('add_meta_boxes', 'pb_wporg_add_custom_box');
+In diesem Fall wird die Metabox über die Aktion <code>add_meta_boxes</code> hinzugefügt. In der Funktion <code>pb_wporg_add_custom_box()</code> werden die grundlegenden Eigenschaften definiert. Zuerst auf welchen Seiten sie von WordPress dargestellt werden sollen (in diesem Fall "post" und "wporg_cpt"). Danach wird die ID, der angezeigte Titel, die Callback-Funktion und der Post-Typ festgelegt.
+
+Anschließend wird die Callback-Funktion <code>pb_custom_box_html()</code> aufgerufen, welche die Darstellung der in der Metabox vorkommenden Elemente übernimmt. Es handelt sich um übliches HTML, welches in bestimmten Bereichen um PHP-Funktionalität erweitert wird.
+ function pb_custom_box_html($post)
+ {
+     $meta = get_post_meta( $post->ID );
+     $checkbox_value = ( isset( $meta['checkbox_value'][0] ) &&  '1' === $meta['checkbox_value'][0] ) ? 1 : 0;
+     ?>
+     <p>
+         <label><input type="checkbox" name="checkbox_value" value="1" <?php checked( $checkbox_value, 1 ); ?> />Kopie dieses Beitrags an Projektbörse senden?</label>
+     </p>
+     <hr>
+     <p>
+         <label for="pb_wporg_course">Studiengang</label>
+         <select name="pb_wporg_course[]" id="pb_wporg_course" class="postbox" multiple="multiple" size="6">
+             <?php
+                 $data = get_pb_courses();  // get all the courses via REST-API
+                 foreach($data as $key => $item){
+             ?>
+                 <option value="<?php echo $key;?>"><?php echo $item; ?></option>
+             <?php
+                 }
+             ?>
+         </select>
+     </p>
+     <p>
+         <?php   ?>
+         <label for="pb_wporg_project_start">Projektstart:</label>
+         <input type="date" name="pb_wporg_project_start" id="pb_wporg_project_start" value="<?php echo get_post_meta($post->ID, '_pb_wporg_meta_key2', true);  ?>">
+     </p>
+     <p>
+         <label for="pb_wporg_project_end">Projektende:</label>
+         <input type="date" name="pb_wporg_project_end" id="pb_wporg_project_end" value="<?php echo get_post_meta($post->ID, '_pb_wporg_meta_key3', true);  ?>">
+     </p>
+     <p>
+         <label for="pb_wporg_project_max_participants">Teilnehmerbegrenzung:</label>
+         <input type="number" name="pb_wporg_project_max_participants" id="pb_wporg_project_max_participants" value="<?php echo get_post_meta($post->ID, '_pb_wporg_meta_key4', true);  ?>" size="2" min="1" max="999">
+     </p>
+     <?php
+ }
+Es wird eine Checkbox definiert, die steuert ob der Beitrag auch an die Projektbörse gesendet werden soll. Anschließend wird über eine REST-API der Projektbörse die Liste der verfügbaren Studiengänge eingeholt, aufbereitet und in einem Mehrfachauswahl-Dropdown-Feld angezeigt. Es folgen noch diverse Beispiele für weitere Eingaben (Start-/Enddatum, Teilnehmerbegrenzung).
+
+Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzuzufügen, die zwei Zustände unterschied: "An" und "Aus". Wurde die Schaltfläche aktiviert, so wurde der Beitrag als Projekt ausgezeichnet und an die Projektbörse gesandt. Dies hatte diverse Nachteile:
+# eine Implementierung gelang mir nur bei dem alten Editor (TinyMCE). Ab WordPress Version 5 ist jedoch im Auslieferungszustand der neue Beitragseditor "Gutenberg" an Bord, für den zum Zeitpunkt dieses Projekts noch keine umfangreiche Dokumentation vorlag
+# für die Schaltflächenlogik musste eine JavaScript-Datei hinzugefügt werden
+# der Datenaustausch zwischen dem serverseitigen PHP und dem clientseitigen JavaScript ist nicht trivial, jedoch zwingend notwendig
+
+=== Beiträge als Projekte auszeichnen ===
 
 == Ausblick ==
 
