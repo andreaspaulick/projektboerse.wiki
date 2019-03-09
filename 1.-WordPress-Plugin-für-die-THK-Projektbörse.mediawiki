@@ -180,7 +180,31 @@ Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_
  }
  add_action( 'publish_post', 'post_published_api_call', 10, 2);
 Wenn ein Post veröffentlicht wird, so wird die Funktion <code>post_published_api_call</code> aufgerufen. Das dritte Argument von <code>add_action</code> ist die Ausführungsreihenfolge (hier Standardpriorität "10") und die Anzahl der Argumente der Funktion.
-Die Aufgabe der Funktion <code>post_published_api_call</code> besitzt zwei Parameter. Über die <code>ID</code> kann sich im Code auf den aktuellen Beitrag bezogen werden 
+
+Die Aufgabe der Funktion <code>post_published_api_call</code> besitzt zwei Parameter. Die <code>$ID</code> bezieht sich auf die Beitrags-ID und <code>$post</code> ist eine Variable vom Typ <code>WP_Post</code> über die diverse Eigenschaften des aktuellen Beitrags abgerufen werden können.<ref>Class Reference/WP Post https://codex.wordpress.org/Class_Reference/WP_Post</ref> Die Funktion liest z.B. Titel und Inhalt des aktuellen Beitrags aus
+ $title = $post->post_title;
+ $content = wp_strip_all_tags($post->post_content);
+baut daraus ein Array mit der Grundstruktur des späteren JSON
+ $post_data = array(
+                'status' => 'publish',
+                'title' => $title,
+                'content' => $content,
+                'course' => get_post_meta($post->ID, '_pb_wporg_meta_key1', true),
+                'start' => get_post_meta($post->ID, '_pb_wporg_meta_key2', true),
+                'end' => get_post_meta($post->ID, '_pb_wporg_meta_key3', true),
+                'max_party' => get_post_meta($post->ID, '_pb_wporg_meta_key4', true),
+                'tags' => wp_strip_all_tags(get_the_tag_list('', ',', '', $post->ID)),
+                'user_login' => wp_get_current_user()->user_login
+            );
+wandelt mittels <code>json_encode()</code> das Array in das JSON-Format um
+ $json_post = json_encode($post_data);
+und sendet das JSON letztendlich mittels der WP-Funktion <code>wp_remote_post()</code> an die in den Einstellungen gespeicherte API (in diesem Beispiel ist der Server durch OpenID-Connect geschützt, weshalb im Header ein Bearer-Token mitgesendet wird)
+  $data = wp_remote_post($url, array(
+                'headers' => array( 'Content-Type' => 'application/json; charset=utf-8',
+                    'Authorization' => 'Bearer ' . $keycloak_access_token),
+                'body' => $json_post,
+                'method' => 'POST'
+            ));
 
 == Ausblick ==
 
