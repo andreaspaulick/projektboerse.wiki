@@ -125,7 +125,27 @@ Dieses Plugin wird von dem WordPress API Team zu Verfügung gestellt und ermögl
 ==== Authentifizierungsplugin: OAuth 1.0a ====
 Dieses Plugin wird ebenfalls vom WordPress Team bereitgestellt. Es ermöglicht einen Zugriff auf die geschützten Serverbereiche über ein Zugangstoken, welches über einen wechselseitigen (Server-Client) Autorisierungsfluss generiert wird. Dieses Zugangstoken kann im Header jeder Anfrage übermittelt werden.
 
-[https://wordpress.org/plugins/rest-api-oauth1/ Link: OAuth 1.0a Plugin]
+==== OAuth 1: Autorisierungsfluss  ====
+[[https://i.ibb.co/hF1LHMS/OAuth1-0a.png]]
+
+==== OAuth 1.0a WordPress Plugin: Installation ====
+Das offizielle Plugin "WordPress REST API – OAuth 1.0a Server" kann über die [https://wordpress.org/plugins/rest-api-oauth1/ WP-Plugins-Weboberfläche], oder per Konsole installiert werden.
+
+Für eine Installation über die Kosole empfiehlt es sich, das Git-Repository zu klonen. Im WordPress Plugins-Verzeichnis wird dafür folgendes eingegeben:
+
+<code>git clone https://github.com/WP-API/OAuth1.git</code>
+
+Nachdem das Plugin installiert wurde, muss es noch in der Weboberfläche aktiviert werden: 
+<code>Plugins → Installed Plugins → "Activate"</code>
+Ob die Installation erfolgreich war, kann über das Hauptverzeichnis der REST Schnittstelle geprüft werden:
+{| style="text-align: center;"
+!Standard
+!Pretty Permalinks
+|-
+|http://{hostname}/wordpress/?rest_route=/
+|http://{hostname}/wordpress/wp-json/
+|}
+
 
 == Implementierung ==
 
