@@ -184,7 +184,9 @@ Wenn ein Post veröffentlicht wird, so wird die Funktion <code>post_published_ap
 Die Aufgabe der Funktion <code>post_published_api_call</code> besitzt zwei Parameter. Die <code>$ID</code> bezieht sich auf die Beitrags-ID und <code>$post</code> ist eine Variable vom Typ <code>WP_Post</code> über die diverse Eigenschaften des aktuellen Beitrags abgerufen werden können.<ref>Class Reference/WP Post https://codex.wordpress.org/Class_Reference/WP_Post</ref> Die Funktion liest z.B. Titel und Inhalt des aktuellen Beitrags aus
  $title = $post->post_title;
  $content = wp_strip_all_tags($post->post_content);
-baut daraus ein Array mit der Grundstruktur des späteren JSON
+(<code>wp_strip_all_tags()</code> wird benutzt, da ein WordPress-Beitrag eine eigene Formatierungssyntax benutzt, die keinem Standard entspricht und in der Projektbörse nutzlos wäre. Daher wird durch diese Funktion konsequent alle WP-Syntax entfernt) 
+
+Jetzt baut die Funktion daraus ein Array mit der Grundstruktur des späteren JSON
  $post_data = array(
                 'status' => 'publish',
                 'title' => $title,
