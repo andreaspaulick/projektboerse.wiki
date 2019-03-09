@@ -125,10 +125,10 @@ Dieses Plugin wird von dem WordPress API Team zu Verfügung gestellt und ermögl
 ==== Authentifizierungsplugin: OAuth 1.0a ====
 Dieses Plugin wird ebenfalls vom WordPress Team bereitgestellt. Es ermöglicht einen Zugriff auf die geschützten Serverbereiche über ein Zugangstoken, welches über einen wechselseitigen (Server-Client) Autorisierungsfluss generiert wird. Dieses Zugangstoken kann im Header jeder Anfrage übermittelt werden.
 
-==== OAuth 1: Autorisierungsfluss  ====
+===== OAuth 1: Autorisierungsfluss  =====
 [[https://i.ibb.co/hF1LHMS/OAuth1-0a.png]]
 
-==== OAuth 1.0a WordPress Plugin: Installation ====
+===== OAuth 1.0a WordPress Plugin: Installation =====
 Das offizielle Plugin "WordPress REST API – OAuth 1.0a Server" kann über die [https://wordpress.org/plugins/rest-api-oauth1/ WP-Plugins-Weboberfläche], oder per Konsole installiert werden.
 
 Für eine Installation über die Kosole empfiehlt es sich, das Git-Repository zu klonen. Im WordPress Plugins-Verzeichnis wird dafür folgendes eingegeben:
@@ -145,7 +145,31 @@ Ob die Installation erfolgreich war, kann über das Hauptverzeichnis der REST Sc
 |http://{hostname}/wordpress/?rest_route=/
 |http://{hostname}/wordpress/wp-json/
 |}
+Unter dem Punkt "authentication" → "oauth1" sollten jetzt 3 Links (request/authorize/access) und die Versionsinformation sichtbar sein:
 
+[[https://i.ibb.co/cNr1YMc/oauth1-installation-success.png]]
+
+===== Schlüssel erzeugen: allgemeiner Ablauf =====
+Für den OAuth Authentifizierungsablauf, muss zunächst einmal ein Klient in WordPress erstellt werden. Als WordPress Administrator kann im Dashbord dazu wie folgt vorgegangen werden:
+# Users → Applications → "Add New"
+# wähle einen Klientennamen, eine Beschreibung (optional) und eine Callback-URL (wird bei Erzeugung der temporären Zugangsdaten benötigt)
+# nach Abschluss erhält man einen Klienten-Schlüssel und ein Klient-Geheimnis welche die Grundlage zur Erstellung einen Zugangstoken bilden
+# um ein temporäres Schlüsselpaar zu erhalten, wird ein POST auf die Request-URL (<code>.../oauth1/request</code>) von WordPress mit dem aus dem vorigen Schritt erhaltenen Klient-Schlüssel und Klient-Geheimnis im Request-Header ausgeführt. Als Antwort erhalten wie die temporären Zugangsdaten (oauth_token, oauth_token_secret).
+# oauth_token und oauth_token_secret müssen nun an den Autorisierungs-Endpunkt von WordPress gesendet werden. Hier dazu ein Beispiel: <code>http://localhost/wordpress/oauth1/authorize?oauth_token=5FNKorhbeeB3OOuZYIdZ8Fsb&oauth_token_secret=FgcO4L4mjDnooggL3kC57bsfApjsWaUctApmYHF0kT7H8KOp</code>
+# im folgenden wird der Klient durch den Benutzer autorisiert und man erhält das "Verifizierungstoken"
+# das Verifizierungstoken aus vorherigem Schritt übergeben wir der <code>.../oauth1/access</code> URL von Wordpress als Parameter. Weiterhin geben wir als "Consumer Key" und "Consumer Secret" unsere in WordPress erhaltenen Token, und für "Access Token" und "Token Secret" die in Schritt 1 erhaltenen, temporären Token im Autorisierungs-Header des folgenden Requests ein und führen ein "POST" aus
+# als Antwort erhalten wir nun unser permanentes Zugangstoken (Access-Token)
+# nach dem vorherigen Schritt verlieren die temporären Token ihre Gültigkeit. Daher muss der Autorisierungsfluss komplett neu gestartet werden, sollte bis dahin ein Fehler im Ablauf aufgetreten sein
+# mittels des permanenten Zugriffstoken können wir nun zum Beispiel Posts in WordPress über die REST Schnittstelle erzeugen. Dazu geben wir im Atorisierungs-Header den Consumer Key+Secret, unser permanentes Zugriffstoken + Secret, sowie als Body ein geeignetes JSON ein
+
+==== Authentifizierungsplugin: OAuth2 ====
+Zum Zeitpunkt dieses Praxisprojekt wurde das offizielle OAuth2-WordPress-Plugin auf der Github-Seite als nicht funktionierende Beta-Version beschrieben<ref>OAuth 2.0 for WordPress https://github.com/WP-API/OAuth2</ref>. Diese Aussage wurde am 14. Februar 2019 geändert<ref>github-commit "Alter "beta" warning" https://github.com/WP-API/OAuth2/commit/213ad0df428330f14f742fcd6b8ed6520df4d82b</ref>, für mein Projekt dabei allerdings bereits nicht mehr berücksichtigt.
+
+==== Authentifizierungsplugin: OAuth Single Sign On - SSO (OAuth client) ====
+TODO
+
+==== Authentifizierungsplugin: OpenID Connect Generic ====
+TODO
 
 == Implementierung ==
 
