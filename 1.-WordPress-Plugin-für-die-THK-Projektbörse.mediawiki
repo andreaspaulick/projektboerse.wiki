@@ -167,11 +167,19 @@ Zum Zeitpunkt dieses Praxisprojekt wurde das offizielle OAuth2-WordPress-Plugin 
 
 ==== Authentifizierungsplugin: OAuth Single Sign On - SSO (OAuth client) ====
 TODO
+[https://wordpress.org/plugins/miniorange-login-with-eve-online-google-facebook/ Link]
 
 ==== Authentifizierungsplugin: OpenID Connect Generic ====
 TODO
+[https://wordpress.org/plugins/daggerhart-openid-connect-generic/ Link]
 
 == Implementierung ==
+Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Aktion wird wie folgt ausgelöst:
+ function post_published_api_call( $ID, $post) {
+     // do something ...
+ }
+ add_action( 'publish_post', 'post_published_api_call', 10, 2);
+Wenn ein Post veröffentlicht wird, so wird die Funktion <code>post_published_api_call</code> aufgerufen. Das dritte Argument von <code>add_action</code> ist die Ausführungsreihenfolge (hier Standardpriorität "10") und die Anzahl der Argumente der Funktion.
 
 == Ausblick ==
 
