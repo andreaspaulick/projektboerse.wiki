@@ -636,7 +636,7 @@ $keycloak_access_token = extract_keycloak_access_token($token_response);
 $data = wp_remote_post($url, array(
    'headers' => array( 'Content-Type' => 'application/json; charset=utf-8',
                        'Authorization' => 'Bearer ' . $keycloak_access_token),
-   'body' => ... // body goes here
+   'body' =>  //TODO body goes here
    'method' => 'POST'
 ));
 </source>
