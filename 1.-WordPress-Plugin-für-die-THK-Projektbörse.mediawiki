@@ -548,6 +548,7 @@ $content = wp_strip_all_tags($post->post_content);
 </source>
 Dies hat allerdings auch zur Folge, dass in den Beitrag eingebettete Bilder nicht an die Projektbörse gesendet werden.
 
+=== OpenID-Connect geschützte Server ===
 
 == Ausblick ==
 
