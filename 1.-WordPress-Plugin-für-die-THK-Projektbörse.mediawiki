@@ -309,6 +309,57 @@ add_action('publish_post', 'pb_wporg_save_postdata', 9);
 </source>
 Wichtig ist hier die Priorität (in unserem Fall "9"). Die Priorität regelt die Ausführungsreihenfolge der Aktion. Die Aktion <code>publish_post</code> wird zusätzlich auch noch in der bereits beschriebenen Funktion <code>post_published_api_call</code> benutzt und schickt letztendlich alle Daten an eine REST-API. Die Metadaten müssen aber erst abschließend erfasst und gespeichert werden, um dann versendet werden zu können. Daher müssen wir der Funktion <code>pb_wporg_save_postdata</code> eine höhere Priorität als <code>post_published_api_call</code> zumessen. Aktionen mit kleineren Prioritäten werden eher ausgeführt als Aktionen mit höheren Werten.
 
+Der folgende Quellcode zeigt die Speicherung verschiedener HTML Elemente (Checkbox, Input-Fields etc.):
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function pb_wporg_save_postdata($post_id)
+{
+
+    // checkbox
+    $checkbox_value = ( isset( $_POST['checkbox_value'] ) && '1' === $_POST['checkbox_value'] ) ? 1 : 0; // Input var okay.
+    update_post_meta( $post_id, '_pb_wporg_meta_key0', esc_attr( $checkbox_value ) );
+
+    // study course
+    if (array_key_exists('pb_wporg_course', $_POST)) {
+        update_post_meta(
+            $post_id,
+            '_pb_wporg_meta_key1',
+            implode(', ', $_POST['pb_wporg_course']) // array to single string
+        );
+    }
+
+    // project start
+    if (array_key_exists('pb_wporg_project_start', $_POST)) {
+        update_post_meta(
+            $post_id,
+            '_pb_wporg_meta_key2',
+            $_POST['pb_wporg_project_start']
+        );
+    }
+
+    // project end
+    if (array_key_exists('pb_wporg_project_end', $_POST)) {
+        update_post_meta(
+            $post_id,
+            '_pb_wporg_meta_key3',
+            $_POST['pb_wporg_project_end']
+        );
+    }
+
+    // project maximum participants
+    if (array_key_exists('pb_wporg_project_max_participants', $_POST)) {
+        update_post_meta(
+            $post_id,
+            '_pb_wporg_meta_key4',
+            sanitize_text_field($_POST['pb_wporg_project_max_participants'])
+        );
+    }
+
+}
+add_action('publish_post', 'pb_wporg_save_postdata', 9);
+</source>
+
 === Beiträge als Projekte auszeichnen ===
 Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzuzufügen, die zwei Zustände unterschied: "An" und "Aus". Wurde die Schaltfläche aktiviert, so wurde der Beitrag als Projekt ausgezeichnet und an die Projektbörse gesandt. Dies hatte diverse Nachteile:
 # eine Implementierung gelang mir nur bei dem alten Editor (TinyMCE). Ab WordPress Version 5 ist jedoch im Auslieferungszustand der neue Beitragseditor "Gutenberg" an Bord, für den zum Zeitpunkt dieses Projekts noch keine umfangreiche Dokumentation vorlag
