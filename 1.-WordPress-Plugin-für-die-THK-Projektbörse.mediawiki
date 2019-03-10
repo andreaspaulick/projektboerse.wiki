@@ -388,6 +388,7 @@ Deaktivierung des Gutenberg-Editors (falls dieser in WordPress Versionen >=5.0 v
 </source>
 
 Den Button definieren:
+
 <code>projektboerse.php:</code>
 <source lang=php>
  add_action( 'init', 'pb_buttons' );  // on plugin initialization, call "pb_buttons" function
@@ -471,6 +472,29 @@ Der Wert des versteckten Eingabefeldes kann in PHP nun mittels <code>$_POST</cod
 <source lang=php>
 $_POST['publish-to-somewhere']
 </source>
+
+=== WordPress Tags entfernen ===
+Die WordPress-Beitrags-Syntax unterscheidet sich stark von üblichen Auszeichnungselementen wie etwa HTML. Daher ist es notwendig diese spezielle Syntax entweder auf die speziellen Bedürfnisse der Projektbörse anzupassen, oder aber komplett zu entfernen und nur unformatierten Text zu übermitteln. In diesem Plugin werden beide Wege berücksichtigt.
+
+Anpassung der Syntax:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function wp_post_to_html($wp_post_content){
+    $remove_tags = str_replace("<!-- /wp:paragraph -->","", str_replace("<!-- wp:paragraph -->","", $wp_post_content));
+    $replace_line_breaks = str_replace("\n","", str_replace("\n\n", "<br />", $remove_tags));
+    $remove_p = str_replace("</p>","", str_replace("<p>", "", $replace_line_breaks));
+    return $remove_p;
+}
+</source>
+Dies ist eine nicht vollständige, rekursive Beispielimplementierung zur Umwandlung der WordPress Syntax in HTML Elemente. Nicht berücksichtigt wird hier beispielsweise die Syntax um Bilder in den Beitrag einzubetten.
+
+Letztendlich habe ich mich dazu entschlossen, alle Tags komplett zu entfernen. Der Grund dafür ist, dass zum Zeitpunkt dieses Praxisprojekts noch nicht absehbar ist, welche Syntax für welches Element in der finalen Version der Projektbörse verwendet wird. Um Beiträge komplett von Formatierungen zu befreien, bietet WordPress die Funktion <code>wp_strip_all_tags</code>. Eine Beispielimplementierung wäre folgende:
+
+<source lang=php>
+$content = wp_strip_all_tags($post->post_content);
+</source>
+Dies hat allerdings auch zur Folge, dass in den Beitrag eingebettete Bilder nicht an die Projektbörse gesendet werden.
 
 
 == Ausblick ==
