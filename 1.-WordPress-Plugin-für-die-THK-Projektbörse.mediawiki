@@ -639,6 +639,9 @@ $data = wp_remote_post($url, array(
    'body' =>  //TODO body goes here
    'method' => 'POST'
 ));
+
+//logout session
+keycloak_session_logout($token_response);
 </source>
 
 == Ausblick ==
