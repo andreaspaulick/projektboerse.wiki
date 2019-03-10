@@ -272,7 +272,7 @@ Es wird eine Checkbox definiert, die steuert ob der Beitrag auch an die Projektb
 Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzuzufügen, die zwei Zustände unterschied: "An" und "Aus". Wurde die Schaltfläche aktiviert, so wurde der Beitrag als Projekt ausgezeichnet und an die Projektbörse gesandt. Dies hatte diverse Nachteile:
 # eine Implementierung gelang mir nur bei dem alten Editor (TinyMCE). Ab WordPress Version 5 ist jedoch im Auslieferungszustand der neue Beitragseditor "Gutenberg" an Bord, für den zum Zeitpunkt dieses Projekts noch keine umfangreiche Dokumentation vorlag
 # für die Schaltflächenlogik musste eine JavaScript-Datei hinzugefügt werden
-# der Datenaustausch zwischen dem serverseitigen PHP und dem clientseitigen JavaScript ist nicht trivial, jedoch zwingend notwendig
+# der Datenaustausch zwischen dem serverseitigen PHP und dem klientseitigen JavaScript ist nicht trivial, jedoch zwingend notwendig
 
 === Beiträge als Projekte auszeichnen ===
 
