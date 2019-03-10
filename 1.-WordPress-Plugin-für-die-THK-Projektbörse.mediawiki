@@ -627,6 +627,20 @@ function keycloak_session_logout($keycloak_token_response) {
 }
 </source>
 
+==== Access Token verwenden ====
+Beispiel zur Verwendung des Access-Tokens zur Autorisierung einer Anfrage unter Verwendung der oben beschriebenen Funktionen:
+<source lang=php>
+$token_response = get_keycloak_token_response();
+$keycloak_access_token = extract_keycloak_access_token($token_response);
+
+$data = wp_remote_post($url, array(
+   'headers' => array( 'Content-Type' => 'application/json; charset=utf-8',
+                       'Authorization' => 'Bearer ' . $keycloak_access_token),
+   'body' => ... // body goes here
+   'method' => 'POST'
+));
+</source>
+
 == Ausblick ==
 
 == Einzelnachweise ==
