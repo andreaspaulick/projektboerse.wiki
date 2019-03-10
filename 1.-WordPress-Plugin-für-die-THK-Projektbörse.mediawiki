@@ -549,6 +549,83 @@ $content = wp_strip_all_tags($post->post_content);
 Dies hat allerdings auch zur Folge, dass in den Beitrag eingebettete Bilder nicht an die Projektbörse gesendet werden.
 
 === OpenID-Connect geschützte Server ===
+Auf lange Sicht sollen alle an der TH existierenden Dienste durch eine Single-Sign-On Lösung geschützt werden. Dazu soll [https://www.keycloak.org/ Keycloak] verwendet werden. Aus diesem Grund soll das WordPress-Plugin fähig sein, mit dieser Autorisierungstechnologie umzugehen.
+Aktuell werden die Benutzer-Zugangsdaten sowie der Klientnamen und der OpenID-Connect Token-Endpoint in den Plugin-Einstellungen hinterlegt. Wird die OIDC-Funktion aktiviert, so versucht das Plugin sich am Token-Endpoint von Keycloak zu autorisieren, um im Austausch ein Zugangstoken zu erlangen. Dieses Zugangstoken wird dann bei jeder Anfrage an die durch OIDC geschützte Projektbörse im Header mitgegeben. Somit ist es möglich, auf die geschützten Bereiche des Servers zuzugreifen.
+
+Es sei hier noch angemerkt, dass die offizielle Testinstanz der Projektbörse zum Zeitpunkt dieses Projekts noch keinerlei Autorisierungsmechanismen implementiert hat. Aus diesem Grund wurde für dieses Projekt eine Projektbörse mit den elementarsten Funktionen nachgebildet.<ref>Dummy Projektbörse auf Github https://github.com/andreaspaulick/dummyProjektboerse</ref> Eine Unterstützung für Keycloak ist vorhanden.
+
+==== Access Token erhalten ====
+Um das Access-Token anzufordern, muss eine HTTP-Anfrage mit den Zugangsdaten im Body an den Token-Endpoint von Keycloak gesendet werden:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function get_keycloak_token_response(){
+
+    $kc_url = get_option('token_api_url', array('token_url' => DEFAULT_KEYCLOAK_API_URL))['token_url'];
+    $kc_clientid = get_option('token_api_clientid')['token_clientid'];
+    $kc_username = get_option('token_api_username')['token_username'];
+    $kc_password = get_option('token_api_password')['token_password'];
+
+    // if URL does not start with 'http' return error message
+    if(strpos($kc_url,"http" )===false)  
+        return "URL_MALFORMED";
+
+    $request_body = array(
+        'client_id' => $kc_clientid,
+        'username' => $kc_username,
+        'password' => $kc_password,
+        'grant_type' => 'password'
+    );
+
+    $response = wp_remote_post($kc_url, array(
+        'headers' => array( 'Content-Type' => 'application/x-www-form-urlencoded'),
+        'body' => http_build_query($request_body),
+        'method' => 'POST'
+    ));
+
+    if($response['response']['code']!==200)
+        return "TOKEN_REQUEST_ERROR";
+
+    return $response;
+}
+</source>
+Aus der Serverantwort kann jetzt nach Bedarf das "Access-Token" oder das "Refresh-Token" extrahiert werden. Hier wird in erster Linie das "Access-Token" benötigt:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function extract_keycloak_access_token($response){
+
+    if($response==="TOKEN_REQUEST_ERROR")
+        return $response;
+
+    $kc_response = json_decode($response['body']); // JSON to array
+
+    return $kc_response->access_token; // return access-token
+}
+</source>
+Wurde der Projekt-Beitrag gesendet, sollte die Keycloak Session zurückgesetzt werden. Dafür wird das "Refresh-Token" benötigt. Um die Session zu beenden muss der Klientname und das Refresh-Token im Body der Anfrage an den "logout" Endpunkt des Keycloak Server via HTTP-Anfrage gesendet werden:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function keycloak_session_logout($keycloak_token_response) {
+
+    if($keycloak_token_response==="TOKEN_REQUEST_ERROR")
+        return $keycloak_token_response;
+
+    $kc_clientid = get_option('token_api_clientid')['token_clientid'];
+    $refresh_token = json_decode($keycloak_token_response['body'])->refresh_token;  // get refresh-token
+
+    $url = preg_replace("/\btoken$/","logout", get_option('token_api_url', array('token_url' => DEFAULT_KEYCLOAK_API_URL))['token_url']); // replace "token" endpoint with "logout" endpoint from Token-URL
+
+    $data = wp_remote_post($url, array(
+        'headers' => array( 'Content-Type' => 'application/x-www-form-urlencoded'),
+        'body' => http_build_query(array(
+            'client_id' => $kc_clientid,
+            'refresh_token' => $refresh_token)),
+        'method' => 'POST'
+    ));
+}
+</source>
 
 == Ausblick ==
 
