@@ -178,22 +178,27 @@ TODO
 Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Aktion wird wie durch die Funktion <code>add_action</code> ausgelöst:
 
 <code>projektboerse.php:</code>
+<source lang=php>
  function post_published_api_call( $ID, $post) {
      // do something ...
  }
  add_action( 'publish_post', 'post_published_api_call', 10, 2);
+</source>
 Wenn ein Post veröffentlicht wird, so wird die Funktion <code>post_published_api_call</code> aufgerufen. Das dritte Argument von <code>add_action</code> ist die Ausführungsreihenfolge (hier Standardpriorität "10") und die Anzahl der Argumente der Funktion.
 
 Die Aufgabe der Funktion <code>post_published_api_call</code> besitzt zwei Parameter. Die <code>$ID</code> bezieht sich auf die Beitrags-ID und <code>$post</code> ist eine Variable vom Typ <code>WP_Post</code> über die diverse Eigenschaften des aktuellen Beitrags abgerufen werden können.<ref>Class Reference/WP Post https://codex.wordpress.org/Class_Reference/WP_Post</ref> Die Funktion liest z.B. Titel und Inhalt des aktuellen Beitrags aus
 
 <code>projektboerse.php:</code>
+<source lang=php>
  $title = $post->post_title;
  $content = wp_strip_all_tags($post->post_content);
+</source>
 (<code>wp_strip_all_tags()</code> wird benutzt, da ein WordPress-Beitrag eine eigene Formatierungssyntax benutzt, die keinem Standard entspricht und in der Projektbörse nutzlos wäre. Daher wird durch diese Funktion konsequent alle WP-Syntax entfernt) 
 
 Jetzt baut die Funktion daraus ein Array mit der Grundstruktur des späteren JSON
 
 <code>projektboerse.php:</code>
+<source lang=php>
  $post_data = array(
                 'status' => 'publish',
                 'title' => $title,
@@ -205,27 +210,32 @@ Jetzt baut die Funktion daraus ein Array mit der Grundstruktur des späteren JSO
                 'tags' => wp_strip_all_tags(get_the_tag_list('', ',', '', $post->ID)),
                 'user_login' => wp_get_current_user()->user_login
             );
+</source>
 wandelt mittels <code>json_encode()</code> das Array in das JSON-Format um
 
 <code>projektboerse.php:</code>
+<source lang=php>
  $json_post = json_encode($post_data);
+</source>
 und sendet das JSON letztendlich mittels der WP-Funktion <code>wp_remote_post()</code> an die in den Einstellungen gespeicherte API (in diesem Beispiel ist der Server durch OpenID-Connect geschützt, weshalb im Header ein Bearer-Token mitgesendet wird)
 
 <code>projektboerse.php:</code>
+<source lang=php>
   $data = wp_remote_post($url, array(
                 'headers' => array( 'Content-Type' => 'application/json; charset=utf-8',
                     'Authorization' => 'Bearer ' . $keycloak_access_token),
                 'body' => $json_post,
                 'method' => 'POST'
             ));
-
+</source>
 === Projekt-Metadaten erfassen ===
-Projekte zeichnen sich durch bestimmte Eigenschaften aus. Manche Teilen Sie sich mit normalen WordPress-Beiträgen (z.B. "Titel", "Inhalt" und "Status"), andere wiederum sind eher Projektspezifisch (z.B. "Teilnehmerzahl", "Starttermin", "Modul", "Studiengang" etc.).
+Projekte zeichnen sich durch bestimmte Eigenschaften aus. Manche Teilen sie sich mit normalen WordPress-Beiträgen (z.B. "Titel", "Inhalt" und "Status"), andere wiederum sind eher Projektspezifisch (z.B. "Teilnehmerzahl", "Starttermin", "Modul", "Studiengang" etc.).
 Da WordPress die Anforderung an TH-Projektbeiträge nicht unterstützt, werden die zusätzlichen Anforderungen hier durch sogenannte Metaboxen realisiert. Metaboxen können den eigenen Anforderungen nach modelliert werden. Der Vorteil von Metaboxen ist, dass die PHP-Kerndateien wie zum Beispiel der Beitragseditor nicht verändern werden muss. Metaboxen können in verschiedene Bereiche der Benutzeroberfläche eingefügt werden.
 
 Eine Metabox definieren:
 
 <code>projektboerse.php:</code>
+<source lang=php>
  function pb_wporg_add_custom_box()
  {
      $screens = ['post', 'wporg_cpt'];         // Defines on what screens the Metaboxes are shown
@@ -239,11 +249,13 @@ Eine Metabox definieren:
      }
  }
  add_action('add_meta_boxes', 'pb_wporg_add_custom_box');
+</source>
 In diesem Fall wird die Metabox über die Aktion <code>add_meta_boxes</code> hinzugefügt. In der Funktion <code>pb_wporg_add_custom_box()</code> werden die grundlegenden Eigenschaften definiert. Zuerst auf welchen Seiten sie von WordPress dargestellt werden sollen (in diesem Fall "post" und "wporg_cpt"). Danach wird die ID, der angezeigte Titel, die Callback-Funktion und der Post-Typ festgelegt.
 
 Anschließend wird die Callback-Funktion <code>pb_custom_box_html()</code> aufgerufen, welche die Darstellung der in der Metabox vorkommenden Elemente übernimmt. Es handelt sich um übliches HTML, welches in bestimmten Bereichen um PHP-Funktionalität erweitert wird.
 
 <code>projektboerse.php:</code>
+<source lang=php>
  function pb_custom_box_html($post)
  {
      $meta = get_post_meta( $post->ID );
@@ -281,6 +293,7 @@ Anschließend wird die Callback-Funktion <code>pb_custom_box_html()</code> aufge
      </p>
      <?php
  }
+</source>
 Es wird eine Checkbox definiert, die steuert ob der Beitrag auch an die Projektbörse gesendet werden soll. Anschließend wird über eine REST-API der Projektbörse die Liste der verfügbaren Studiengänge eingeholt, aufbereitet und in einem Mehrfachauswahl-Dropdown-Feld angezeigt. Es folgen noch diverse Beispiele für weitere Eingaben (Start-/Enddatum, Teilnehmerbegrenzung).
 
 === Beiträge als Projekte auszeichnen ===
@@ -296,13 +309,16 @@ Der Vollständigkeit halber hier die Implementierung einer TinyMCE-Schaltfläche
 Deaktivierung des Gutenberg-Editors (falls dieser in WordPress Versionen >=5.0 verwendet wird):
 
 <code>projektboerse.php:</code>
+<source lang=php>
  // disable gutenberg for posts
     add_filter('use_block_editor_for_post', '__return_false', 10);
   // disable gutenberg for post types
     add_filter('use_block_editor_for_post_type', '__return_false', 10);
-Den Button definieren:
+</source>
 
+Den Button definieren:
 <code>projektboerse.php:</code>
+<source lang=php>
  add_action( 'init', 'pb_buttons' );  // on plugin initialization, call "pb_buttons" function
  function pb_buttons() {
      add_filter( "mce_external_plugins", "pboerse_add_button" ); // hook for TinyMCE Plugins
@@ -316,16 +332,18 @@ Den Button definieren:
      array_push( $buttons, 'pb_button1' );    // register new button
      return $buttons;
  }
+</source>
 
 Buttonlogik
 
 <code>pb_button.js</code>
+<source lang=javascript>
  (function() {
-  
     tinymce.create('tinymce.plugins.pboerse', {
         init : function(ed, url) {
             var state; 
-            ed.addButton('pb_button1', {
+            
+             ed.addButton('pb_button1', {
                 text : 'PB',
                 title : 'Auf Projektbörse veröffentlichen?',
                 cmd : 'pb_button1',
@@ -367,6 +385,7 @@ Buttonlogik
     // Register plugin
     tinymce.PluginManager.add( 'pboerse', tinymce.plugins.pboerse );
  })();
+</source>
 
 == Ausblick ==
 
