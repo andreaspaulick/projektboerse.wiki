@@ -296,7 +296,7 @@ Anschließend wird die Callback-Funktion <code>pb_custom_box_html()</code> aufge
 </source>
 Es wird eine Checkbox definiert, die steuert ob der Beitrag auch an die Projektbörse gesendet werden soll. Anschließend wird über eine REST-API der Projektbörse die Liste der verfügbaren Studiengänge eingeholt, aufbereitet und in einem Mehrfachauswahl-Dropdown-Feld angezeigt. Es folgen noch diverse Beispiele für weitere Eingaben (Start-/Enddatum, Teilnehmerbegrenzung).
 
-==== Metadaten speichern und auslesen ====
+==== Metadaten speichern ====
 Die Metadaten müssen einzeln in sogenannte "Meta-Keys" gespeichert werden. Um dies zu ermöglichen, definiert man am besten eine Funktion und führt sie immer genau dann aus, wenn auch die Basisfunktion des Plugin auslöst (hier: wenn Beiträge den Status "publish" erhalten:
 
 <code>projektboerse.php:</code>
@@ -309,7 +309,7 @@ add_action('publish_post', 'pb_wporg_save_postdata', 9);
 </source>
 Wichtig ist hier die Priorität (in unserem Fall "9"). Die Priorität regelt die Ausführungsreihenfolge der Aktion. Die Aktion <code>publish_post</code> wird zusätzlich auch noch in der bereits beschriebenen Funktion <code>post_published_api_call</code> benutzt und schickt letztendlich alle Daten an eine REST-API. Die Metadaten müssen aber erst abschließend erfasst und gespeichert werden, um dann versendet werden zu können. Daher müssen wir der Funktion <code>pb_wporg_save_postdata</code> eine höhere Priorität als <code>post_published_api_call</code> zumessen. Aktionen mit kleineren Prioritäten werden eher ausgeführt als Aktionen mit höheren Werten.
 
-Der folgende Quellcode zeigt die Speicherung verschiedener HTML Elemente (Checkbox, Input-Fields etc.):
+<br />Der folgende Quellcode zeigt die Speicherung verschiedener HTML Elemente (Checkbox, Input-Fields etc.). Dazu wird die Funktion <code>update_post_meta(<PostID>,<Meta-Key>,<$_POST-Input-Variable>)</code> benutzt:
 
 <code>projektboerse.php:</code>
 <source lang=php>
@@ -359,6 +359,13 @@ function pb_wporg_save_postdata($post_id)
 }
 add_action('publish_post', 'pb_wporg_save_postdata', 9);
 </source>
+
+==== Metadaten auslesen ====
+Um die Meta-Keys auszulesen wird die Funktion <code>get_post_meta()</code> benutzt:
+<source lang=php>
+get_post_meta($post->ID, '_pb_wporg_meta_key1', true),
+</source>
+Der erste Parameter bezieht sich auf den aktuellen Beitrag, der zweite Parameter gibt den Namen des gewünschten Meta-Schlüssels an und der dritte Parameter besagt, dass der es sich um einen einzelnen Wert handelt (bei "false" wird ein Array mit allen für den Schlüssel gespeicherten Werten zurückgegeben).
 
 === Beiträge als Projekte auszeichnen ===
 Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzuzufügen, die zwei Zustände unterschied: "An" und "Aus". Wurde die Schaltfläche aktiviert, so wurde der Beitrag als Projekt ausgezeichnet und an die Projektbörse gesandt. Dies hatte diverse Nachteile:
