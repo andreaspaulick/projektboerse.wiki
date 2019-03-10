@@ -336,7 +336,7 @@ Den Button definieren:
 
 Buttonlogik
 
-<code>pb_button.js</code>
+<code>pb_button.js:</code>
 <source lang=javascript>
  (function() {
     tinymce.create('tinymce.plugins.pboerse', {
@@ -386,6 +386,21 @@ Buttonlogik
     tinymce.PluginManager.add( 'pboerse', tinymce.plugins.pboerse );
  })();
 </source>
+
+Um den Zustand der JavaScript-Schaltfläche auszulesen ist es empfehlenswert, ein verstecktes Eingabefeld zu definieren. Dazu ändern wir in der JavaScript Datei den Wert von "i-am-hidden" je nach Zustand (siehe Code oben).
+
+<code>projektboerse.php:</code>
+<source lang=php>
+add_action( 'post_submitbox_misc_actions', 'wpse325418_my_custom_hidden_field' );
+function wpse325418_my_custom_hidden_field() {
+    echo "<input id='i-am-hidden' name='publish-to-somewhere' type='hidden' value='0' />";
+}
+</source>
+Der Wert des versteckten Eingabefeldes kann in PHP nun mittels <code>$_POST</code> Variable ausgelesen werden:
+<source lang=php>
+$_POST['publish-to-somewhere']
+</source>
+
 
 == Ausblick ==
 
