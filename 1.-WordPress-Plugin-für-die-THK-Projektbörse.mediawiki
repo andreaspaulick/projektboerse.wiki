@@ -175,7 +175,7 @@ TODO
 
 == Implementierung ==
 === API Aufruf nach Beitragsveröffentlichung ===
-Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Aktion wird wie durch die Funktion <code>add_action</code> ausgelöst:
+Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Funktion wird durch die Aktion <code>add_action</code> aufgerufen:
 
 <code>projektboerse.php:</code>
 <source lang=php>
@@ -472,6 +472,58 @@ Der Wert des versteckten Eingabefeldes kann in PHP nun mittels <code>$_POST</cod
 <source lang=php>
 $_POST['publish-to-somewhere']
 </source>
+
+=== Studiengänge aus Projektbörse ermitteln ===
+Ein Projekt soll einem Studiengang zugeordnet werden können. Da die Studiengang-Datenhaltung nicht Aufgabe dieses Plugins ist, werden sämtliche, externe Metadaten bei Bedarf aus der Projektbörse ermittelt. Hierzu gehören unter anderem auch die Studiengänge. In der folgenden Funktion werden die später benötigten Daten für ein Multi-Dropdown Feld in der Metabox ermittelt und aufbereitet:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function get_pb_courses() {
+    $url = rtrim(get_option('pb_api_url', array('pb_api_url' => DEFAULT_API_URL))['pb_url'], '/') . '/studyCourses';
+
+    $response = wp_remote_get($url); // get study courses from PB API
+    $response_body = json_decode($response['body'], TRUE); // we only need the body of the response
+    if($response_body['status']===404) // if status=404 the api was not found
+        return array("ERROR: Could not retrieve API data...");
+
+    $courses = array_column_recursive($response_body,'name'); // go get all study courses
+    $degree = array_column_recursive($response_body, 'academicDegree'); // get the academic degree of all couses
+
+    $id = array();
+
+    // dirty implementation to get the ID of each course (which in fact is the self href in the projektbörse api)
+    for ($i = 0; $i < count($courses); $i++) {
+        array_push($id, $response_body['_embedded']['studyCourses'][$i]['_links']['self']['href']);
+    }
+
+    // we substitute the index number-key (0, 1, 2, ...) of the course array with the "href-ID" of the API as the key
+    for ($i = 0; $i < count($courses); $i++) {
+        $courses[$i] = $courses[$i].' ('.$degree[$i].')'; // course name + academic degree = new full course name
+
+        // key substitution:
+        $courses[$id[$i]] = $courses[$i];
+        unset($courses[$i]);
+    }
+
+   return $courses;
+}
+</source>
+In dieser Implementierung wird die Antwort der Projektbörse-API gespeichert und die notwendigen Daten (Namen aller Studiengänge, der dazugehörige akademische Grad, sowie URL+UUID) extrahiert. Um die Server-Antwort nach Schlüssel-Werte-Paaren zu durchforsten, kann die PHP-Funktion <code>array_column()</code> nicht verwendet werden, da das Antwort-JSON in ein mehrfach-verschachteltes PHP-Array umgewandelt wird und <code>array_column</code> liefert nur Werte bis zur Tiefe 1. Um dieses Problem zu umgehen greife ich auf die rekursive Implementierung von Nino Skopac <code>array_column_recursive</code><ref>array_column_recursive https://github.com/NinoSkopac/array_column_recursive</ref> zurück:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+function array_column_recursive(array $haystack, $needle) {
+    $found = [];
+    array_walk_recursive($haystack, function($value, $key) use (&$found, $needle) {
+        if ($key == $needle)
+            $found[] = $value;
+    });
+    return $found;
+}
+</source>
+Mithilfe dieser Implementierung werden alle Schlüssel-Werte-Paare ermittelt.
+
+Abschließend gibt die Funktion <code>get_pb_courses()</code> ein Array mit dem Aufbau <code>ID => Studiengang (AKADEMISCHER GRAD)</code> zurück.
 
 === WordPress Tags entfernen ===
 Die WordPress-Beitrags-Syntax unterscheidet sich stark von üblichen Auszeichnungselementen wie etwa HTML. Daher ist es notwendig diese spezielle Syntax entweder auf die speziellen Bedürfnisse der Projektbörse anzupassen, oder aber komplett zu entfernen und nur unformatierten Text zu übermitteln. In diesem Plugin werden beide Wege berücksichtigt.
