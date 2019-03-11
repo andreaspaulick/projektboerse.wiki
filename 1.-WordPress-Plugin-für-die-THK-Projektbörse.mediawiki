@@ -644,6 +644,18 @@ $data = wp_remote_post($url, array(
 keycloak_session_logout($token_response);
 </source>
 
+=== Plugin-Einstellungen ===
+WordPress bietet Entwicklern die Möglichkeit, Einstellungsseiten zu definieren auf denen der Benutzer das Plugin nach den eigenen Wünschen und Bedürfnissen konfigurieren kann.
+
+// TODO : Include or infile settings page
+
+==== Formular definieren ====
+Zuerst legen wir ein HTML-Formularfeld an, welches eine Submit-Schaltfläche definiert:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+</source>
+
 == Ausblick ==
 
 == Einzelnachweise ==
