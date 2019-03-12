@@ -822,6 +822,20 @@ Um das eigentliche HTML-Element welches die Benutzereinstellungen entgegen nimmt
 
 '''section:''' definiert die Zugehörigkeit zu einem Abschnitt der in <code>add_settings_section</code> definiert wurde
 
+==== HTML Einstellungs-Element implementieren ====
+Die beschriebene Callback-Funktion in <code>add_settings_field</code> ist die Funktion, welche das eigentliche HTML-Input-Element implementiert. Eine Beispielimplementierung für <code>pb_api_url2432425</code> sieht so aus:
+
+<code>pp_options.php:</code>
+<source lang=php>
+function pb_api_url2432425() {
+    //delete_option('pb_api_url');
+    $options = get_option('pb_api_url', array('pb_url' => DEFAULT_API_URL));
+    echo "<input id='pb_url' name='pb_api_url[pb_url]' size='80' type='text' value='{$options['pb_url']}' />";
+
+}
+</source>
+Hier wird die URL zur Projektbörse-API gespeichert. Mit <code>$options = get_option('pb_api_url', array('pb_url' => DEFAULT_API_URL));</code> wird per <code>get_option</code> der bisher gespeicherte Wert aus der Datenbank in die Variable <code>$options</code> gespeichert (sollte kein Wert für diese Einstellungs-ID vorhanden sein, wird ein Standardwert genommen).
+Danach wird das Input-Element definiert. Wie im Beispiel muss <code>id</code> den Schlüsselnamen enthalten, <code>name</code> muss den Namen des Einstellungsarrays haben und auf den Schlüsselnamen verweisen. Um den bisher gespeicherten Eintrag anzuzeigen, lädt man unter <code>value</code> den entsprechenden Eintrag den wir vorher in <code>$options</code> gespeichert haben.
 
 == Ausblick ==
 
