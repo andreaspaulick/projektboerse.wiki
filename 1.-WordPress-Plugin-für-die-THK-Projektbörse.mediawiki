@@ -175,7 +175,11 @@ TODO
 
 == Implementierung ==
 === WordPress Plugin auszeichnen ===
-WordPress Plugins sind ganz normale PHP-Scripte mit spezieller Kommentarnotation im Kopf. Sobald diese definiert ist, wird das Plugin von WordPress erkannt, sobald es sich in dem Unterordner <code>../wp-content/plugins</code> von WordPress befindet. Für dieses Plugin sieht die Notation zum Beispiel wie folgt aus:
+WordPress Plugins sind ganz normale PHP-Scripte mit spezieller Kommentarnotation im Kopf. Sobald diese definiert ist, wird das Plugin von WordPress erkannt, sobald es sich in dem Unterordner <code>../wp-content/plugins</code> von WordPress befindet (üblicherweise in einem Unterordner der den gleichen Namen trägt wie das Plugin).
+
+Der Kommentarkopf dient zusätzlich noch dazu, Informationen über das Plugin zu vermitteln. Eine vollständige Liste der erlaubten Schlüssel findet sich [https://developer.wordpress.org/plugins/plugin-basics/header-requirements/ hier].
+
+Für dieses Plugin sieht die Notation zum Beispiel wie folgt aus:
 
 <code>projektboerse.php:</code>
 <source lang=php>
@@ -676,11 +680,78 @@ include 'pb_options.php';
 </source>
 
 ==== Formular definieren ====
-Zuerst legen wir ein HTML-Formularfeld an, welches eine Submit-Schaltfläche definiert:
+Wir definieren ein HTML-Formularfeld:
 
-<code>projektboerse.php:</code>
+<code>pb_options.php:</code>
 <source lang=php>
+<?php
+function pb_options_page_html($post_data)
+{
+    // check user capabilities
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+    ?>
+    <div class="wrap">
+        <h1><?= esc_html(get_admin_page_title()); // get Page Title ?></h1>  
+        <form action="options.php" method="post">
+            <?php
+            settings_fields( 'pb_settings_input' );
+            do_settings_sections( 'pb_settings_input' );
+            //submit_button( 'Speichern' );
+
+            submit_button( 'Einstellungen Speichern' );
+            ?>
+        </form>
+        <form action="<?php echo admin_url( 'admin-post.php' ); ?>" onsubmit="target_popup(this)">
+            <input type="hidden" name="action" value="tokencheck534547">
+            <?php submit_button( 'Teste Tokenanforderung', 'secondary', "" ,false ); ?>
+        </form>
+        <script>
+            function target_popup(form) {
+                window.open('', 'formpopup', 'width=400,height=400,resizeable,scrollbars');
+                form.target = 'formpopup';
+            }
+        </script>
+    </div>
+    <?php
+}
+add_action( 'admin_post_tokencheck534547', 'tokencheck534547_test' );
 </source>
+<code>settings_fields</code> und <code>do_settings_sections</code> definiert ein Einstellungsfeld und einen Einstellungsabschnitt unter dem übergebenen Namen. An dieser Stelle werden später die HTML-Elemente aus anderen Funktionen angezeigt, die unter diesem Namen registriert sind.
+
+Mittels des Submit-Button werden die Benutzereingaben von WordPress intern gespeichert.
+
+Der zweite Submit-Button ("Teste Tokenanforderung") triggert ein JavaScript-Popup, indem man die Ergebnisse der Tokencheck-Funktion ausgibt.
+
+==== Tokencheck ====
+Wird der Tokencheck-Submit-Button gedrückt, so wird durch die Aktion 
+<source lang=php>
+add_action( 'admin_post_tokencheck534547', 'tokencheck534547_test' );
+</source>
+die Tokencheck-Funktion <code>tokencheck534547_test</code> ausgeführt, und dessen Rückgabewert in dem JavaScript-Popup dargestellt.
+
+<code>pp_options.php:</code>
+<source lang=php>
+function tokencheck534547_test() {
+
+    $keycloak_token_response = get_keycloak_token_response();
+
+    if($keycloak_token_response==="TOKEN_REQUEST_ERROR")
+        echo    "TOKEN_REQUEST_ERROR<br><br>
+                Es konnte kein Token angefordert werden.<br><br>
+                Stellen Sie sicher, dass die Einstellungen vorher gespeichert wurden und überprüfen Sie die Eingaben!";
+    else if ($keycloak_token_response==="URL_MALFORMED")
+        echo "MALFORMED_TOKEN_URL";
+    else {
+        echo "ERFOLG!<br><br>Keycloak Access Token erfolgreich erhalten.";
+
+        //logout session
+        keycloak_session_logout($keycloak_token_response);
+    }
+}
+</source>
+In dieser Funktion wird versucht, über die gespeicherten Benutzerdaten (deren Implementierung später in dieser Dokumentation beschrieben wird) ein Access-Token über den Keycloak-Token-Endpunkt zu erhalten. Abhängig von dem Resultat wird ein bestimmter Text im Popup angezeigt.
 
 == Ausblick ==
 
