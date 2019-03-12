@@ -753,6 +753,24 @@ function tokencheck534547_test() {
 </source>
 In dieser Funktion wird versucht, über die gespeicherten Benutzerdaten (deren Implementierung später in dieser Dokumentation beschrieben wird) ein Access-Token über den Keycloak-Token-Endpunkt zu erhalten. Abhängig von dem Resultat wird ein bestimmter Text im Popup angezeigt.
 
+==== Einstellungsseite in WordPress einbetten ====
+Damit die Einstellungsseite in WordPress erreichbar ist, wird sie über die Aktion "admin_menu" im Menü des WordPress Dashbord eingebettet:
+<code>pp_options.php:</code>
+<source lang=php>
+function pb_options_page()
+{
+    add_submenu_page(
+        'options-general.php', // in welchem Menü im Dashbord soll der Link zu den Einstellungen positioniert werden?
+        'TH Köln Projektbörse Einstellungen', // Name der Einstellungsseite
+        'THK Projektbörse', // Name des Links im WordPress-Einstellungsmenü
+        'manage_options', // wozu ist die Seite befähigt?
+        'pboerse', // Namenskürzel
+        'pb_options_page_html' // welche Funktion soll nach Klick aufgerufen werden?
+    );
+}
+add_action('admin_menu', 'pb_options_page');
+</source>
+
 == Ausblick ==
 
 == Einzelnachweise ==
