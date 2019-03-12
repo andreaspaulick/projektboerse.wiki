@@ -755,6 +755,7 @@ In dieser Funktion wird versucht, über die gespeicherten Benutzerdaten (deren I
 
 ==== Einstellungsseite in WordPress einbetten ====
 Damit die Einstellungsseite in WordPress erreichbar ist, wird sie über die Aktion "admin_menu" im Menü des WordPress Dashbord eingebettet:
+
 <code>pp_options.php:</code>
 <source lang=php>
 function pb_options_page()
@@ -769,6 +770,21 @@ function pb_options_page()
     );
 }
 add_action('admin_menu', 'pb_options_page');
+</source>
+
+==== Einstellungen registrieren ====
+
+<code>pp_options.php:</code>
+<source lang=php>
+function plugin_admin_init()
+{
+    // Path to Projektbörse API
+    register_setting('pb_settings_input', 'pb_api_url');
+    add_settings_section('plugin_main', 'Pfad zur Projektbörse API', 'plugin_section_text', 'pb_settings_input');
+    add_settings_field('pb_url', 'URL:', 'pb_api_url2432425', 'pb_settings_input', 'plugin_main');
+   
+    // weitere Implementierung zusätzlicher Elemente...
+}
 </source>
 
 == Ausblick ==
