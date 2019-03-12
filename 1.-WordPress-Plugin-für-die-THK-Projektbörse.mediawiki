@@ -773,9 +773,9 @@ add_action('admin_menu', 'pb_options_page');
 </source>
 
 ==== Einstellungen registrieren ====
-
 <code>pp_options.php:</code>
 <source lang=php>
+add_action('admin_init', 'plugin_admin_init');
 function plugin_admin_init()
 {
     // Path to Projektbörse API
@@ -786,6 +786,42 @@ function plugin_admin_init()
     // weitere Implementierung zusätzlicher Elemente...
 }
 </source>
+===== register_settings =====
+Um Interaktions-Elemente hinzuzufügen, starten wir eine Funktion mit der Aktion <code>admin_init</code> und registrieren mit <code>register_setting('pb_settings_input', 'pb_api_url');</code> die Einstellung
+
+<code>pb_settings_input</code> bezieht sich auf die vorher definierte Einstellungsgruppe (wie in <code>settings_fields</code>) und <code>pb_api_url</code> ist der Name der Einstellung.
+----
+===== add_settings_section =====
+<code>add_settings_section(<id>, <title>, <callback>, <page>);</code> definiert einen konkreten Abschnitt zu den Einstellungen. Alle Elemente/Felder die in diesen Abschnitt hinein sollen, müssen die ID dieses Abschnittes angeben. Die Funktion <code>add_settings_section</code> muss für jeden Abschnitt nur einmalig angegeben werden.
+
+'''id:''' ist der Name des Abschnitts. Auf diesen Namen bezieht man sich, wenn eine Funktion einem Abschnitt zugeordnet wird
+
+'''title:''' ist die auf der HTML-Einstellungsseite angezeigte Abschnittsüberschrift
+
+'''callback:''' Zusätzlich kann man noch Funktionen definieren, die nichts weiter tun als eine textuelle Beschreibung des definierten Abschnitts zu liefern. Hier ein Beispiel:
+
+<code>pp_options.php:</code>
+<source lang=php>
+function plugin_section_text() {
+    echo '<p>Geben Sie die URL zu der Projektbörse-API der TH Köln an.<br>Wird ein neuer Wordpress-Beitrag erstellt, so wird dieser direkt an die Projektbörse API gesendet, die ein JSON über eine REST Schnittstelle konsumiert</p>';
+}
+</source>
+
+'''page:''' bezieht sich auf die vormals definierte Sektion in <code>do_settings_sections</code>
+----
+===== add_settings_field =====
+Um das eigentliche HTML-Element welches die Benutzereinstellungen entgegen nimmt zu initialisieren, benutzen wir <code>add_settings_field(<id>, <title>, <callback>, <page>, <section>)</code>
+
+'''id:''' die ID der Einstellung. Unter dieser ID wird der referenzierte Wert dieser Einstellung gespeichert, sowie ausgelesen
+
+'''title:''' Kurzbeschreibung/Label der Einstellung
+
+'''callback:''' der Name der Funktion, die das HTML-Input-Element definiert und die Speicherung der eingegebenen Werte vornimmt. Eine genaue Beschreibung wie eine solche Funktion aussieht und was sie tut, folgt
+
+'''page:''' bezieht sich auf die vormals definierte Sektion in <code>do_settings_sections</code>
+
+'''section:''' definiert die Zugehörigkeit zu einem Abschnitt der in <code>add_settings_section</code> definiert wurde
+
 
 == Ausblick ==
 
