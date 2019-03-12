@@ -588,7 +588,7 @@ function get_keycloak_token_response(){
     $kc_password = get_option('token_api_password')['token_password'];
 
     // if URL does not start with 'http' return error message
-    if(strpos($kc_url,"http" )===false)  
+    if(strpos($kc_url,"http" )===false)
         return "URL_MALFORMED";
 
     $request_body = array(
@@ -604,7 +604,11 @@ function get_keycloak_token_response(){
         'method' => 'POST'
     ));
 
-    if($response['response']['code']!==200)
+    if ( is_wp_error( $response ) ) {
+        $error_message = $response->get_error_message();
+        return $error_message;
+    }
+    else if($response['response']['code']!==200)
         return "TOKEN_REQUEST_ERROR";
 
     return $response;
@@ -733,7 +737,7 @@ die Tokencheck-Funktion <code>tokencheck534547_test</code> ausgeführt, und dess
 
 <code>pp_options.php:</code>
 <source lang=php>
-function tokencheck534547_test() {
+unction tokencheck534547_test() {
 
     $keycloak_token_response = get_keycloak_token_response();
 
@@ -743,6 +747,8 @@ function tokencheck534547_test() {
                 Stellen Sie sicher, dass die Einstellungen vorher gespeichert wurden und überprüfen Sie die Eingaben!";
     else if ($keycloak_token_response==="URL_MALFORMED")
         echo "MALFORMED_TOKEN_URL";
+    else if (!is_array($keycloak_token_response) && strpos($keycloak_token_response, 'cURL error 7:') !== false)
+        echo "ERROR: Keycloak Server is unreachable";
     else {
         echo "ERFOLG!<br><br>Keycloak Access Token erfolgreich erhalten.";
 
