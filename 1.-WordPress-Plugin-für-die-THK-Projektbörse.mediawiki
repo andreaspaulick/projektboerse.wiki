@@ -174,6 +174,23 @@ TODO
 [https://wordpress.org/plugins/daggerhart-openid-connect-generic/ Link]
 
 == Implementierung ==
+=== WordPress Plugin auszeichnen ===
+WordPress Plugins sind ganz normale PHP-Scripte mit spezieller Kommentarnotation im Kopf. Sobald diese definiert ist, wird das Plugin von WordPress erkannt, sobald es sich in dem Unterordner <code>../wp-content/plugins</code> von WordPress befindet. Für dieses Plugin sieht die Notation zum Beispiel wie folgt aus:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+<?php
+/*
+ * Plugin Name: TH Köln Projektbörse Beitragskloner
+ * Description: Sendet als Projekt markierte Beiträge nach dem veröffentlichen automatisch an die Projektbörse der TH Köln.
+ * Author: Andreas Paulick
+ * Author URI: https://github.com/andreaspaulick
+ * Version: 0.1
+ * Plugin URI: 
+ */
+
+// Implementierung ...
+</source>
 === API Aufruf nach Beitragsveröffentlichung ===
 Die Kernfunktionalität dieses Plugin bildet die WordPress Aktion <code>publish_post</code>.<ref>Plugin API/Action Reference/publish post https://codex.wordpress.org/Plugin_API/Action_Reference/publish_post</ref> Sie führt immer dann eine angegebene Funktion aus, wenn ein WordPress Beitrag den Status "publish" (der Beitrag wird veröffentlicht) erhält. Die Funktion wird durch die Aktion <code>add_action</code> aufgerufen:
 
@@ -647,7 +664,16 @@ keycloak_session_logout($token_response);
 === Plugin-Einstellungen ===
 WordPress bietet Entwicklern die Möglichkeit, Einstellungsseiten zu definieren auf denen der Benutzer das Plugin nach den eigenen Wünschen und Bedürfnissen konfigurieren kann.
 
-// TODO : Include or infile settings page
+Man kann den Code dafür entweder in derselben Datei schreiben, in der auch die Plugin-Funktionalität implementiert ist, oder aber man definiert dafür eine separate PHP-Datei. Der Übersichtlichkeit halber habe ich mich hier für die zweite Möglichkeit entschieden.
+
+==== Einstellungen in einer separaten Datei ====
+Die PHP-Datei mit den Einstellungen (pb_options.php) wird hier im gleichen Verzeichnis abgelegt, wie die Haupt-Plugin-Datei (projektboerse.php). Jetzt wird nur noch das Script mit den Einstellungen importiert:
+
+<code>projektboerse.php:</code>
+<source lang=php>
+include 'pb_options.php';
+// ...
+</source>
 
 ==== Formular definieren ====
 Zuerst legen wir ein HTML-Formularfeld an, welches eine Submit-Schaltfläche definiert:
