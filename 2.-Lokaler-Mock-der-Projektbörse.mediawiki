@@ -70,7 +70,7 @@ Beispiel: <code>http://localhost:8045/posts/deleteall</code>
 
 Endpunkt: <code>/posts/jsonadd</code>
 
-==== Expected JSON Format ====
+==== Erwartetes JSON Format ====
 
 <source lang=json>
     {
