@@ -10,7 +10,7 @@ Die folgenden HTML-Verben werden insgesamt unterstützt: GET, POST, DELETE
 
 Folgende Endpunkte existieren:
 
-=== Startseite ===
+=== Startseite (GET) ===
 Auf dieser Seite kann man Projekte eingeben und es werden alle Einträge in der Projekt-Datenbank in einer Tabelle dargestellt.
 
 Endpunkt: <code>/</code>
