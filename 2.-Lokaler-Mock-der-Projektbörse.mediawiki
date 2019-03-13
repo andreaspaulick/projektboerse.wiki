@@ -1,0 +1,92 @@
+__INHALTSVERZEICHNIS__
+
+== Motivation ==
+Zum Zeitpunkt des Starts dieses Praxisprojekts waren noch nicht alle Funktionen der Projekt- und Themenbörse implementiert. Aus diesem Grund und aus Gründen der Flexibilität war es nötig, die Projektbörse lokal nachzubilden (zu "mocken"). Ich habe eine Spring-Boot Anwendung geschrieben, welche die wichtigsten Funktionen des Backends der Projektbörse implementiert. Das sind elementare REST-Operationen für das Speichern und Verwalten von Projekt-Beiträgen in einer Datenbank. Außerdem gibt es noch eine Startseite die mittels Browser-Benutzeroberfläche Projekteingaben unterstützt.
+
+Ich werde hier nicht detailliert auf die Implementierung eingehen, da dies prinzipiell die Aufgabe des Teams des entsprechenden Guided-Projects ist. Primär soll hier ein Eindruck über den Funktionsumfang und Zeitaufwand der nachgebildeten Projektbörse entstehen.
+
+== API Dokumentation ==
+Die folgenden HTML-Verben werden insgesamt unterstützt: GET, POST, DELETE
+
+Folgende Endpunkte existieren:
+
+=== Startseite ===
+Auf dieser Seite kann man Projekte eingeben und es werden alle Einträge in der Projekt-Datenbank in einer Tabelle dargestellt.
+
+Endpunkt: <code>/</code>
+
+Beispiel: <code>http://localhost:8045/</code>
+
+----
+=== Alle Projekt-Posts auflisten (GET) ===
+
+Endpunkt: <code>/posts</code>
+
+Beispiel: <code>http://localhost:8045/posts</code>
+
+----
+
+=== Ein einzelnes Projekt auflisten (GET) ===
+
+Endpunkt: <code>/posts/id/{id}</code>
+
+Beispiel: <code>http://localhost:8045/posts/id/2</code>
+
+----
+
+=== Nur die Projekttitel auflisten (GET) ===
+
+Endpunkt: <code>/posts/titles</code>
+
+Beispiel: <code>http://localhost:8045/posts/titles</code>
+
+----
+
+=== Projekt hinzufügen (POST) ===
+
+Endpunkt: <code>/posts/add?title={title}&content={content}&status=publish</code>
+
+Beispiel: <code>http://localhost:8045/posts/add?title=[PP] Basteln mit Herz&content=Dies ist die BEschreibung&status=publish</code>
+
+----
+
+=== Projekt löschen (GET) ===
+
+Endpunkt: <code>/posts/delete?id={id}</code>
+
+Beispiel: <code>http://localhost:8045/posts/delete?id=2</code>
+
+----
+
+=== Alle Projekte löschen (DELETE) ===
+
+Endpunkt: <code>/posts/deleteall</code>
+
+Beispiel: <code>http://localhost:8045/posts/deleteall</code>
+
+----
+
+=== Projekt via JSON-REST-Anfrage hinzufügen (POST) ===
+
+Endpunkt: <code>/posts/jsonadd</code>
+
+==== Expected JSON Format ====
+
+<source lang=json>
+    {
+       "title": "{title}",
+       "content": "{content}",
+       "status": "publish",
+       "course": "{course name}",
+       "start": "{project start date}",
+       "end": "{project end date}",
+       "max_party": "{max number participants}",
+       "tags": "{comma separated tags}"
+    }
+</source>
+
+== Implementierung ==
+
+=== Endpunkte ===
+=== Thymeleaf ===
+=== Keycloak ===
