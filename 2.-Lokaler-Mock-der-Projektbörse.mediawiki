@@ -88,5 +88,6 @@ Endpunkt: <code>/posts/jsonadd</code>
 == Implementierung ==
 
 === Endpunkte ===
+=== Datenbank ===
 === Thymeleaf ===
 === Keycloak ===
