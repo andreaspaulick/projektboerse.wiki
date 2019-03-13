@@ -46,7 +46,7 @@ Beispiel: <code>http://localhost:8045/posts/titles</code>
 
 Endpunkt: <code>/posts/add?title={title}&content={content}&status=publish</code>
 
-Beispiel: <code>http://localhost:8045/posts/add?title=[PP] Basteln mit Herz&content=Dies ist die BEschreibung&status=publish</code>
+Beispiel: <code>http://localhost:8045/posts/add?title=[PP] Basteln mit Herz&content=Dies ist die Beschreibung&status=publish</code>
 
 ----
 
