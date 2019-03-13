@@ -846,16 +846,16 @@ Danach wird das Input-Element definiert. Wie im Beispiel muss <code>id</code> de
 == Ausblick ==
 Ausformulieren:
 
-- ID des PB-Beitrags speichern (zur späteren Bearbeitung/Löschung)
-- Synchronisation
-- Darstellung/Anzeige von Projekt-Metadaten in WordPress Beiträgen
-- Art des Projekts (PP, BA, MA)
-- in den Einstellungen soll festlegbar sein, welche Default-Tags auswählbar sind
-- Status abändern (verfügbar, in Bearbeitung, abgeschlossen)
-- Löschen von Beiträgen in WP _UND_ PB
-- Löschen von Beiträgen nur in WP (in PB belassen)
-- Alle Projekte aus meinem WP auf einmal löschen
-- Alle Projekte mit meinem Kürzel aus der PB in mein WP importieren
+* ID des PB-Beitrags speichern (zur späteren Bearbeitung/Löschung)
+* Synchronisation
+* Darstellung/Anzeige von Projekt-Metadaten in WordPress Beiträgen
+* Art des Projekts (PP, BA, MA)
+* in den Einstellungen soll festlegbar sein, welche Default-Tags auswählbar sind
+* Status abändern (verfügbar, in Bearbeitung, abgeschlossen)
+* Löschen von Beiträgen in WP _UND_ PB
+* Löschen von Beiträgen nur in WP (in PB belassen)
+* Alle Projekte aus meinem WP auf einmal löschen
+* Alle Projekte mit meinem Kürzel aus der PB in mein WP importieren
 
 
 
