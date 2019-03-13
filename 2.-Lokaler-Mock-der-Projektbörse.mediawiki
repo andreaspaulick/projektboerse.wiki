@@ -3,7 +3,7 @@ __INHALTSVERZEICHNIS__
 == Motivation ==
 Zum Zeitpunkt des Starts dieses Praxisprojekts waren noch nicht alle Funktionen der Projekt- und Themenbörse implementiert. Aus diesem Grund und aus Gründen der Flexibilität war es nötig, die Projektbörse lokal nachzubilden (zu "mocken"). Ich habe eine Spring-Boot Anwendung geschrieben, welche die wichtigsten Funktionen des Backends der Projektbörse implementiert. Das sind elementare REST-Operationen für das Speichern und Verwalten von Projekt-Beiträgen in einer Datenbank. Außerdem gibt es noch eine Startseite die mittels Browser-Benutzeroberfläche Projekteingaben unterstützt.
 
-Ich werde hier nicht detailliert auf die Implementierung eingehen, da dies prinzipiell die Aufgabe des Teams des entsprechenden Guided-Projects ist. Primär soll hier ein Eindruck über den Funktionsumfang und Zeitaufwand der nachgebildeten Projektbörse entstehen.
+Obwohl dieser Service unabdingbarer Bestandteil meines Projekts ist, werde ich hier nicht detailliert auf die Implementierung eingehen, da er nur zu Testzwecken dient und eigentlich nicht nötig wäre, wenn die Projekt- und Themenbörse vollständig implementiert wäre. Primär soll hier ein Eindruck über den Funktionsumfang und Zeitaufwand der nachgebildeten Projektbörse entstehen.
 
 == API Dokumentation ==
 Die folgenden HTML-Verben werden insgesamt unterstützt: GET, POST, DELETE
