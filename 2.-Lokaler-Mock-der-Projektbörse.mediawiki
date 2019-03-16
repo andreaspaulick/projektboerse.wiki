@@ -86,8 +86,59 @@ Endpunkt: <code>/posts/jsonadd</code>
 </source>
 
 == Implementierung ==
+Die nach dem MVC-Prinzip implementierte Dummy-Projektbörse bietet eine einfache Rest-API anbietet, die grundlegende CR(U)D Funktionalität bietet. Zur Realisierung wurde das Spring-Framework<ref>Spring Webseite https://spring.io/</ref> benutzt mit dem es möglich ist, sehr schnell lauffähige RESTful-Web-Services zu entwickeln.
 
-=== Endpunkte ===
-=== Datenbank ===
-=== Thymeleaf ===
+=== Controller Endpunkte ===
+Innerhalb des Rest-Controllers werden alle Endpunkte definiert:
+
+==== Beitrag über Parameter hinzufügen ====
+<code>MainController.java</code>
+<source lang=java>
+    @Autowired
+    private PostRepository postRepository;
+
+    @GetMapping(path="/posts/add")
+    public @ResponseBody
+    String addPost (@RequestParam String title
+            , @RequestParam String content, @RequestParam String status) {
+        Posts n = new Posts();
+        n.setTitle(title);
+        n.setContent(content);
+        n.setStatus(status);
+        postRepository.save(n);
+        return "Saved <a href=\"http://localhost:8045/posts\"><br><br>Back to Posts</p>";
+    }
+</source>
+Injiziert ein Bean vom Typ <code>PostRepository</code> welches das Interface <code>CrudRepository</code> implementiert um grundlegende Datenbankfunktionen zu realisieren. Die GET-Ressource <code>/posts/add</code> akzeptiert drei Parameter (Titel, Inhalt, Status) die als Rest-Parameter die z.B. über das Adressfeld des Browsers eingegeben werden können und anschließend in das Repository gespeichert werden.
+
+==== JSON Beitrag zur Datenbank hinzufügen ====
+
+<code>MainController.java</code>
+<source lang=java>
+    @PostMapping(path="/posts/jsonadd")
+    public ResponseEntity addJsonPost (@RequestBody Map<String,String> body) {
+
+        Posts n = new Posts();
+        n.setTitle(body.get("title"));
+        n.setContent(body.get("content"));
+        n.setStatus(body.get("status"));
+        n.setCourse(body.get("course"));
+        n.setStart(body.get("start"));
+        n.setEnd(body.get("end"));
+        n.setMax_party(body.get("max_party"));
+        n.setTags(body.get("tags"));
+        n.setUser_login(body.get("user_login"));
+
+        if(n.getContent()==null || n.getStatus()==null|| n.getTitle()==null)
+            return new ResponseEntity<>("Error: Missing or invalid JSON Key(s).", null, HttpStatus.BAD_REQUEST);
+        else
+            return new ResponseEntity<>(postRepository.save(n),HttpStatus.OK);
+    }
+</source>
+Das eingehende JSON-Schlüssel-Werte-Paare werden in eine String-Map umgewandelt. Die Schlüssel "Titel", "Inhalt" und "Status" sind obligatorisch, alle anderen Schlüssel sind optional. Sollten mindestens die obligatorischen Schlüssel vorhanden sein, so werden die Schlüssel-Werte-Paare in der Datenbank gespeichert und HttpStatus "200" zurück gesendet. Anderenfalls wird nichts gespeichert und ein Fehlercode gesendet.
+
+=== Model ===
+=== View via Thymeleaf ===
 === Keycloak ===
+== Einzelnachweise ==
+<references/>
