@@ -88,7 +88,7 @@ Endpunkt: <code>/posts/jsonadd</code>
 == Implementierung ==
 Die nach dem MVC-Prinzip implementierte Dummy-Projektbörse bietet eine einfache Rest-API anbietet, die grundlegende CR(U)D Funktionalität bietet. Zur Realisierung wurde das Spring-Framework<ref>Spring Webseite https://spring.io/</ref> benutzt mit dem es möglich ist, sehr schnell lauffähige RESTful-Web-Services zu entwickeln.
 
-=== Controller Endpunkte ===
+=== MainController: Endpunkte ===
 Innerhalb des Rest-Controllers werden alle Endpunkte definiert:
 
 ==== Beitrag über Parameter hinzufügen ====
@@ -135,7 +135,127 @@ Injiziert ein Bean vom Typ <code>PostRepository</code> welches das Interface <co
             return new ResponseEntity<>(postRepository.save(n),HttpStatus.OK);
     }
 </source>
-Das eingehende JSON-Schlüssel-Werte-Paare werden in eine String-Map umgewandelt. Die Schlüssel "Titel", "Inhalt" und "Status" sind obligatorisch, alle anderen Schlüssel sind optional. Sollten mindestens die obligatorischen Schlüssel vorhanden sein, so werden die Schlüssel-Werte-Paare in der Datenbank gespeichert und HttpStatus "200" zurück gesendet. Anderenfalls wird nichts gespeichert und ein Fehlercode gesendet.
+Das eingehende JSON-Schlüssel-Werte-Paare werden in eine String-Map umgewandelt. Die Schlüssel "Titel", "Inhalt" und "Status" sind obligatorisch, alle anderen Schlüssel sind optional. Sollten mindestens die obligatorischen Schlüssel vorhanden sein, so werden die Schlüssel-Werte-Paare in der Datenbank gespeichert und HttpStatus "200" zurück gesendet. Anderenfalls wird nichts gespeichert und ein Fehlercode gesendet. Die Ressource akzeptiert POST-Anfragen.
+
+==== Einzelnen Beitrag löschen ====
+
+<code>MainController.java</code>
+<source lang=java>
+    @GetMapping(path="/posts/delete")
+    public @ResponseBody
+    String deletePost (@RequestParam int id) {
+
+        if(postRepository.existsById(id)) {
+            postRepository.deleteById(id);
+            return "Post " + id + " deleted <a href=\"http://localhost:8045/posts\"><br><br>Back to Posts</p>";
+        }
+        else
+            throw new ResourceNotFoundException();
+    }
+</source>
+Löscht einen einzelnen Beitrag anhand der ID aus der Datenbank. Die Ressource akzeptiert GET-Anfragen.
+
+==== Alle Beiträge löschen ====
+
+<code>MainController.java</code>
+<source lang=java>
+    @RequestMapping(path="/posts/deleteall", method = RequestMethod.DELETE)
+    public @ResponseBody String deleteAllPosts() {
+        // Clears the database
+        postRepository.deleteAll();
+        return "Database erased";
+    }
+</source>
+Löscht alle Einträge aus der Datenbank. Die Ressource akzeptiert ausschließlich DELETE-Anfragen.
+
+==== Alle Beiträge auflisten ====
+
+<code>MainController.java</code>
+<source lang=java>
+    @GetMapping(path="/posts")
+    public @ResponseBody List<Posts> getAllPosts() {
+        return postRepository.findAll();
+    }
+</source>
+Listet alle in der Datenbank gespeicherten Beiträge auf. Die Ressource akzeptiert GET-Anfragen.
+
+==== Nur die Beitrgstitel auflisten ====
+
+<code>MainController.java</code>
+<source lang=java>
+    @GetMapping(path="/posts/titles")
+    public @ResponseBody List<TitleOnly> getOnlyTitles() {
+        List<Posts> before = postRepository.findAll();
+        List<TitleOnly> after = new ArrayList<>();
+
+        for(Posts element : before){
+            after.add(new TitleOnly(element.getTitle()));
+        }
+        return after;
+    }
+</source>
+Beispielimplentierung um sich nur die Beitragstitel anzeigen zu lassen. Dazu ist es notwendig eine abgewandelte Entität zu definieren, in der nur die Titel definiert sind. Für jedes Element des Post-Objekts wird jetzt nur der Titel in das TitleOnly-Objekts kopiert und zurückgegeben. Die Ressource akzeptiert GET-Anfragen.
+
+==== Einzelne Beiträge anhand der ID anzeigen ====
+
+<code>MainController.java</code>
+<source lang=java>
+@GetMapping(path = "/posts/id/{id}")
+    public @ResponseBody Optional getByID(@PathVariable int id) {
+        if(postRepository.existsById(id))
+            return postRepository.findById(id);
+        else
+            throw new ResourceNotFoundException();
+    }
+</source>
+Zeigt Beiträge anhand der ID an. Die Ressource akzeptiert GET-Anfragen.
+
+=== HtmlController: Funktionalität ===
+Um eine HTML-Seite im Root-Endpunkt mit Thymeleaf<ref>Thymeleaf https://www.thymeleaf.org/</ref> anzeigen zu können, wird hier noch ein weiterer Controller definiert, der die Kommunikation zwischen Datenbank und der View übernimmt.
+
+<code>HtmlController.java</code>
+<source lang=java>
+@Controller
+public class HtmlController {
+
+    @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
+    private HttpServletRequest request;
+
+    @GetMapping("/")
+    public String postsForm(Model model) {
+        model.addAttribute("addPost", new Posts());
+        model.addAttribute("posts", postRepository.findAll());
+        model.addAttribute("sendToWp", new PostToWp(1L,"send"));
+        return "posts";
+    }
+
+    @PostMapping("/")
+    public String postsSubmit(@ModelAttribute("addPost") Posts posts, @ModelAttribute("sendToWp") PostToWp sendToWp) throws IOException, AuthenticationException {
+        if(sendToWp.getName() != null) {
+
+            System.out.println("Send this data to WordPress: YES");
+
+            CloseableHttpClient client = HttpClients.createDefault();
+            HttpPost httpPost = new HttpPost("http://localhost/wp/wordpress/wp-json/wp/v2/posts");
+            httpPost.setEntity(new StringEntity(json));
+            UsernamePasswordCredentials creds = new UsernamePasswordCredentials("restauthor", "^ZhgK3E%Hm5Sm5#vTHy6X3)X");
+            httpPost.setHeader("Content-type", "application/json");
+            httpPost.addHeader(new BasicScheme().authenticate(creds, httpPost, null));
+            CloseableHttpResponse response = client.execute(httpPost);
+            client.close();
+    }
+        else {
+            System.out.println("Send this data to WordPress: NO");
+        }
+        posts.setStatus("publish");
+        postRepository.save(posts);
+        return "redirect:";
+    }
+}
+</source>
 
 === Model ===
 === View via Thymeleaf ===
