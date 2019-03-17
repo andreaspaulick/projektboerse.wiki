@@ -363,6 +363,83 @@ In der mit der <code>@PostMapping</code> Annotation markierten Funktion <code>po
 Die View ist ein durch Thymeleaf erweitertes HTML-Dokument. Es ermöglicht dem Benutzer ein Projekt einzugeben, Projekte an WordPress zu versenden, sowie alle bisherigen Projekte in Tabellenform anzusehen. Thymeleaf übernimmt dabei die Vermittlung zwischen View und Controller: die spezielle Thymeleaf-Notation ist prinzipiell die HTML-Syntax mit vorangestelltem <code>th:</code> gefolgt von der im <code>HtmlController</code> definierten Nachricht. Über diese Nachricht hat man Zugriff auf die dahinterstehenden Java-Methoden der Instanz. Beispielsweise kann man durch ein Eingabefeld mittels <code><input type="text" th:field="*{addPost.title}" [...]</code> den im Textfeld eingegebenen String im "title" Attribut der Posts-Instanz (wie im HtmlController definiert) speichern, sobald die Submit-Schaltfläche betätigt wurde.
 Der Inhalt der Multi-Dopbox wird hier über die API der Projektbörse mittels JQuery-Script ermittelt.
 === Model ===
+Die Entität, die die Datenstruktur die im View angezeigt wird beschreibt, ist hier Hauptsächlich in der Posts-Klasse definiert:
+
+<code>Posts.java</code>
+<source lang=java>
+@Entity
+public class Posts implements Comparable<Posts>{
+    @Id
+    @GeneratedValue(strategy= GenerationType.AUTO)
+    private int id;
+    private String title;
+    private String content;
+    private String status;
+    private String course;
+    private String start;
+    private String end;
+    private String max_party;
+    private String tags;
+    private String user_login;
+
+    public Posts() {
+    }
+
+    public Posts(String title, String content, String status, String course, String start, String end, String max_party, String tags, String user_login) {
+        this.title = title;
+        this.content = content;
+        this.status = status;
+        this.course = course;
+        this.start = start;
+        this.end = end;
+        this.max_party = max_party;
+        this.tags = tags;
+        this.user_login = user_login;
+    }
+
+   // getter and setter ...
+
+    @Override
+    public int compareTo(Posts posts) {
+        //change sides to order the ID ascending/descending on the HTML page:
+        return posts.getId()-this.getId();
+    }
+}
+</source>
+Für das Praxisprojekt sind hier neben den Standard-Attributen (Titel, Inhalt, Status) zusätzliche, mögliche Beispieldaten eines Projekt-Posts definiert, um verschiedene Datentypen zu testen. Die Klasse implementiert das Interface <code>Comparable</code> und somit auch die Methode <code>compareTo</code> welche die Vergleichslogik enthält, um die auf der HTML-Seite angezeigte Tabelle absteigend nach ID zu sortieren.
 === Keycloak ===
+
+==== Abhängigkeiten ====
+<code>pom.xml</code>
+<source lang=xml>
+<dependency>
+    <groupId>org.keycloak</groupId>
+    <artifactId>keycloak-spring-boot-starter</artifactId>
+    <version>4.8.3.Final</version>
+</dependency>
+<dependency>
+    <groupId>org.keycloak</groupId>
+    <artifactId>keycloak-spring-security-adapter</artifactId>
+    <version>4.8.3.Final</version>
+</dependency>
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-core</artifactId>
+    <version>5.1.4.RELEASE</version>
+</dependency>
+</source>
+==== Konfiguration ====
+<code>application.properties</code>
+<source>
+keycloak.auth-server-url=http://localhost:8180/auth
+keycloak.realm=pboerse
+keycloak.resource=pbclient
+keycloak.public-client=true
+keycloak.security-constraints[0].authRoles[0]=user
+keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*
+</source>
+<code>keycloak.auth-server-url</code> ist die URL zum Autorisierungsendpunkt von Keycloak, <code>keycloak.realm</code> ist der Name des Realms auf dem der Service laufen soll, <code>keycloak.resource</code> ist der Name des KC-Klienten, <code>keycloak.public-client</code> definiert den Zugangstyp (in diesem Fall handelt es sich um einen öffentlichen Klienten, der ohne Client-Secret angemeldet wird), 
+
+=== Datenbank ===
 == Einzelnachweise ==
 <references/>
