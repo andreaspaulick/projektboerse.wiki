@@ -43,7 +43,7 @@ Durch Umfragen haben sich hauptsächlich folgende genutzte Datenhaltungssysteme 
 |-
 |Ilias
 |Open Source
-|    ?
+|Ja (Plugins)
 |-
 |PSSO
 |Proprietär 
@@ -55,10 +55,13 @@ WordPress ist ein kostenloses Werkzeug (ein sogenanntes "Content-Management-Syst
 Es bietet ein umfangreiches Plugin-System<ref name="wordpress_plugins">WordPress Plugin Handbook: https://developer.wordpress.org/plugins</ref> und ist gut anpassbar. Seit der Version 4.7 ist die REST-API fester Bestandteil von WordPress (vorher nur über Plugin möglich).<ref>WordPress 4.7 "Vaughan": https://wordpress.org/news/2016/12/vaughan/</ref>
 
 ==== Ilias ====
-TODO
+Ilias ist das an der TH genutzte Learning Management System, welches unter anderem die Möglichkeit bietet, dass Dozenten Gruppen zu Modulen zu erstellen können, in denen sich die Studenten einschreiben können. Es kann Kursmaterial angeboten werden, oder es können Dateien eingestellt werden, die beispielsweise zur Benotung gedacht sind. Ilias ist Open-Source-Software und es ist Plugin-fähig.<ref>https://docu.ilias.de/ilias.php?ref_id=42&obj_id=27029&cmd=layout&cmdClass=illmpresentationgui&cmdNode=2c&baseClass=ilLMPresentationGUI</ref>
 
 ==== PSSO ====
-TODO
+PSSO ist das Hochschul-Informations-Service-Portal der TH Köln. Es handelt sich hier um ein System zur Studiums- und Prüfungsverwaltung. Der Student kann sich dort unter anderem eine Liste seiner Module ausgeben lassen, die zu seinem Studiengang und seiner Prüfungsordnung gehören.
+
+==== HOPS ====
+HOPS steht für "Hochschul-Planungs-System" und wurde TH-intern von Prof. Dr. Heide Faeskorn-Woyke und Andre Kaspers entwickelt. HOPS ist eine Datenbank die mittels Relationen die Beziehungen zwischen den verschiedenen, an der TH relevanten Daten (Module, Räume, Dozenten, Semester, Studiengang etc.) abbildet. Daraus können beispielsweisde Stundenpläne, Raumpläne generiert werden. HOPS bietet APIs an, die auch von der Projektbörse genutzt werden können.
 
 === Auswahl des geeigneten Systems ===
 Aufgrund der hohen Nutzungsrate, der Open-Source-Lizens, der Möglichkeit die Programmfunktionalität durch Plugins zu erweitern, sowie dem Umstand, dass in einem zeitlich begrenzten Praxisprojekt nicht alle Systeme berücksichtigt werden können, habe ich mich hier nach Rücksprache mit meinem betreuenden Professor auf die Entwicklung einer geeigneten Softwarelösung für '''WordPress''' beschränkt.
