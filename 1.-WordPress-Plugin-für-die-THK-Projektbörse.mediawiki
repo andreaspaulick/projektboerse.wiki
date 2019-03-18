@@ -878,21 +878,9 @@ Hier wird die URL zur Projektbörse-API gespeichert. Mit <code>$options = get_op
 Danach wird das Input-Element definiert. Wie im Beispiel muss <code>id</code> den Schlüsselnamen enthalten, <code>name</code> muss den Namen des Einstellungsarrays haben und auf den Schlüsselnamen verweisen. Um den bisher gespeicherten Eintrag anzuzeigen, lädt man unter <code>value</code> den entsprechenden Eintrag den wir vorher in <code>$options</code> gespeichert haben.
 
 == Ausblick ==
-Ausformulieren:
+Mit dem Abschluss dieses Projekts steht die Kernfunktionalität des WordPress Plugins. Das Plugin erfüllt die an das Projekt gestellten Anforderungen. Es sind jedoch noch weitere Merkmale denkbar, die die Benutzbarkeit und den Funktionsumfang verbessern können. Es sollen die Projekt-Metadaten nicht nur in der Projektbörse innerhalb der Beiträge angezeigt werden, sondern auch in WordPress. Außerdem soll klar werden, um welche Projektart es sich handelt (Praxisprojekt/Bachelorarbeit/Masterarbeit). Die wichtigste Erweiterung soll jedoch eine Art Synchronisationsmöglichkeit sein: es soll möglich sein, Projekte unter bestimmten Bedingungen aus der Projektbörse zu importieren. Weiterhin soll möglich sein, eigene Projekte aus WordPress (und gegebenenfalls aus der Projektbörse) gleichzeitig zu löschen.
 
-* ID des PB-Beitrags speichern (zur späteren Bearbeitung/Löschung)
-* Synchronisation
-* Darstellung/Anzeige von Projekt-Metadaten in WordPress Beiträgen
-* Art des Projekts (PP, BA, MA)
-* in den Einstellungen soll festlegbar sein, welche Default-Tags auswählbar sind
-* Status abändern (verfügbar, in Bearbeitung, abgeschlossen)
-* Löschen von Beiträgen in WP _UND_ PB
-* Löschen von Beiträgen nur in WP (in PB belassen)
-* Alle Projekte aus meinem WP auf einmal löschen
-* Alle Projekte mit meinem Kürzel aus der PB in mein WP importieren
-
-
-
+Mit diesen Verbesserungen soll sich die an dieses Projekt anschließende Bachelorarbeit befassen.
 
 == Einzelnachweise ==
 <references/>
