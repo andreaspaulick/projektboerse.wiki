@@ -442,7 +442,7 @@ keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*
 <code>keycloak.auth-server-url</code> ist die URL zum Autorisierungsendpunkt von Keycloak, <code>keycloak.realm</code> ist der Name des Realms auf dem der Service laufen soll, <code>keycloak.resource</code> ist der Name des KC-Klienten, <code>keycloak.public-client</code> definiert den Zugangstyp (in diesem Fall handelt es sich um einen öffentlichen Klienten, der ohne Client-Secret angemeldet wird), <code>keycloak.security-constraints[0].authRoles[0]</code> stellt sicher, dass die Anfrage an die entsprechende Ressource nur autorisiert wird, wenn der Aufrufer die Rolle <code>user</code> hat. <code>keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*</code> definiert die geschützte Ressource die durch Keycloak abgesichert sein soll. In diesem Fall sind alle Ressourcen ab dem Wurzel-Endpunkt durch Keycloak geschützt.
 
 === Datenbank ===
-Für die Datenhaltung der Beiträge in diesem Projekt habe ich mich für eine MySQL-Datenbank entschieden. Sie ist schnell und einfach einzurichten, komfortabel mit Spring anzusteuern und erfüllt die geringen Anforderungen durch dieses Projekt problemlos.
+Für die Datenhaltung der Beiträge in diesem Projekt habe ich mich für eine MySQL-Datenbank entschieden. Sie ist schnell und einfach einzurichten, komfortabel mit Spring anzusteuern und erfüllt die geringen Anforderungen die dieses Projekt stellt, problemlos.
 
 Auf die Installation einer MySQL-Datenbank für die verschiedenen Betriebssysteme gehe ich an dieser Stelle nicht ein.
 
