@@ -408,6 +408,7 @@ public class Posts implements Comparable<Posts>{
 </source>
 Für das Praxisprojekt sind hier neben den Standard-Attributen (Titel, Inhalt, Status) zusätzliche, mögliche Beispieldaten eines Projekt-Posts definiert, um verschiedene Datentypen zu testen. Die Klasse implementiert das Interface <code>Comparable</code> und somit auch die Methode <code>compareTo</code> welche die Vergleichslogik enthält, um die auf der HTML-Seite angezeigte Tabelle absteigend nach ID zu sortieren.
 === Keycloak ===
+Soll der Zugriff auf die Projektbörse durch Keycloak geschützt sein, so ist es notwendig die Anwendung für Keycloak zu registrieren. Es sei hier angenommen, dass ein einsatzbereiter Keycloak-Server bereits installiert ist (in diesem Fall habe ich einen lokalen Server zu Testzwecken installiert und eingerichtet) sowie ein Client für diesen Service korrekt eingerichtet ist. Im folgenden wird beschrieben, wie man eine Spring-Boot Anwendung bei Keycloak registriert:
 
 ==== Abhängigkeiten ====
 <code>pom.xml</code>
@@ -445,7 +446,7 @@ Für die Datenhaltung der Beiträge in diesem Projekt habe ich mich für eine My
 
 Auf die Installation einer MySQL-Datenbank für die verschiedenen Betriebssysteme gehe ich an dieser Stelle nicht ein.
 
-Um eine MySQL-Datenbank in Spring einzubinden, sind folgende Schritte notwendig:
+Um eine MySQL-Datenbank in Spring einzubinden, sind beispielhaft folgende Schritte notwendig:
 
 <code>pom.xml</code>
 <source lang=xml>
