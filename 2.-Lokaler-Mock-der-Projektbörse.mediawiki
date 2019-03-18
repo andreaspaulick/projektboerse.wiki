@@ -428,7 +428,7 @@ Für das Praxisprojekt sind hier neben den Standard-Attributen (Titel, Inhalt, S
     <version>5.1.4.RELEASE</version>
 </dependency>
 </source>
-==== Konfiguration ====
+==== Adapter-Konfiguration ====
 <code>application.properties</code>
 <source>
 keycloak.auth-server-url=http://localhost:8180/auth
@@ -438,7 +438,7 @@ keycloak.public-client=true
 keycloak.security-constraints[0].authRoles[0]=user
 keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*
 </source>
-<code>keycloak.auth-server-url</code> ist die URL zum Autorisierungsendpunkt von Keycloak, <code>keycloak.realm</code> ist der Name des Realms auf dem der Service laufen soll, <code>keycloak.resource</code> ist der Name des KC-Klienten, <code>keycloak.public-client</code> definiert den Zugangstyp (in diesem Fall handelt es sich um einen öffentlichen Klienten, der ohne Client-Secret angemeldet wird), 
+<code>keycloak.auth-server-url</code> ist die URL zum Autorisierungsendpunkt von Keycloak, <code>keycloak.realm</code> ist der Name des Realms auf dem der Service laufen soll, <code>keycloak.resource</code> ist der Name des KC-Klienten, <code>keycloak.public-client</code> definiert den Zugangstyp (in diesem Fall handelt es sich um einen öffentlichen Klienten, der ohne Client-Secret angemeldet wird), <code>keycloak.security-constraints[0].authRoles[0]</code> stellt sicher, dass die Anfrage an die entsprechende Ressource nur autorisiert wird, wenn der Aufrufer die Rolle <code>user</code> hat. <code>keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*</code> definiert die geschützte Ressource die durch Keycloak abgesichert sein soll. In diesem Fall sind alle Ressourcen ab dem Wurzel-Endpunkt durch Keycloak geschützt.
 
 === Datenbank ===
 == Einzelnachweise ==
