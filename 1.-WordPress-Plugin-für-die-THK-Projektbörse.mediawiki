@@ -48,6 +48,10 @@ Durch Umfragen haben sich hauptsächlich folgende genutzte Datenhaltungssysteme 
 |PSSO
 |Proprietär 
 |    ?
+|-
+|HOPS
+|? 
+|    ?
 |}
 
 ==== WordPress ====
@@ -61,7 +65,7 @@ Ilias ist das an der TH genutzte Learning Management System, welches unter ander
 PSSO ist das Hochschul-Informations-Service-Portal der TH Köln. Es handelt sich hier um ein System zur Studiums- und Prüfungsverwaltung. Der Student kann sich dort unter anderem eine Liste seiner Module ausgeben lassen, die zu seinem Studiengang und seiner Prüfungsordnung gehören.
 
 ==== HOPS ====
-HOPS steht für "Hochschul-Planungs-System" und wurde TH-intern von Prof. Dr. Heide Faeskorn-Woyke und Andre Kaspers entwickelt. HOPS ist eine Datenbank die mittels Relationen die Beziehungen zwischen den verschiedenen, an der TH relevanten Daten (Module, Räume, Dozenten, Semester, Studiengang etc.) abbildet. Daraus können beispielsweisde Stundenpläne, Raumpläne generiert werden. HOPS bietet APIs an, die auch von der Projektbörse genutzt werden können.
+HOPS steht für "Hochschul-Planungs-System" und wurde TH-intern von Prof. Dr. Heide Faeskorn-Woyke und Andre Kaspers entwickelt. HOPS ist eine Datenbank die mittels Relationen die Beziehungen zwischen den verschiedenen, an der TH relevanten Daten (Module, Räume, Dozenten, Semester, Studiengang etc.) abbildet. Daraus können beispielsweise Stundenpläne, Raumpläne generiert werden. HOPS bietet APIs an, die auch von der Projektbörse genutzt werden können.
 
 === Auswahl des geeigneten Systems ===
 Aufgrund der hohen Nutzungsrate, der Open-Source-Lizens, der Möglichkeit die Programmfunktionalität durch Plugins zu erweitern, sowie dem Umstand, dass in einem zeitlich begrenzten Praxisprojekt nicht alle Systeme berücksichtigt werden können, habe ich mich hier nach Rücksprache mit meinem betreuenden Professor auf die Entwicklung einer geeigneten Softwarelösung für '''WordPress''' beschränkt.
@@ -134,7 +138,7 @@ Dieses Plugin wird ebenfalls vom WordPress Team bereitgestellt. Es ermöglicht e
 ===== OAuth 1.0a WordPress Plugin: Installation =====
 Das offizielle Plugin "WordPress REST API – OAuth 1.0a Server" kann über die [https://wordpress.org/plugins/rest-api-oauth1/ WP-Plugins-Weboberfläche], oder per Konsole installiert werden.
 
-Für eine Installation über die Kosole empfiehlt es sich, das Git-Repository zu klonen. Im WordPress Plugins-Verzeichnis wird dafür folgendes eingegeben:
+Für eine Installation über die Konsole empfiehlt es sich, das Git-Repository zu klonen. Im WordPress Plugins-Verzeichnis wird dafür folgendes eingegeben:
 
 <code>git clone https://github.com/WP-API/OAuth1.git</code>
 
@@ -163,7 +167,7 @@ Für den OAuth Authentifizierungsablauf, muss zunächst einmal ein Klient in Wor
 # das Verifizierungstoken aus vorherigem Schritt übergeben wir der <code>.../oauth1/access</code> URL von Wordpress als Parameter. Weiterhin geben wir als "Consumer Key" und "Consumer Secret" unsere in WordPress erhaltenen Token, und für "Access Token" und "Token Secret" die in Schritt 1 erhaltenen, temporären Token im Autorisierungs-Header des folgenden Requests ein und führen ein "POST" aus
 # als Antwort erhalten wir nun unser permanentes Zugangstoken (Access-Token)
 # nach dem vorherigen Schritt verlieren die temporären Token ihre Gültigkeit. Daher muss der Autorisierungsfluss komplett neu gestartet werden, sollte bis dahin ein Fehler im Ablauf aufgetreten sein
-# mittels des permanenten Zugriffstoken können wir nun zum Beispiel Posts in WordPress über die REST Schnittstelle erzeugen. Dazu geben wir im Atorisierungs-Header den Consumer Key+Secret, unser permanentes Zugriffstoken + Secret, sowie als Body ein geeignetes JSON ein
+# mittels des permanenten Zugriffstoken können wir nun zum Beispiel Posts in WordPress über die REST Schnittstelle erzeugen. Dazu geben wir im Autorisierungs-Header den Consumer Key+Secret, unser permanentes Zugriffstoken + Secret, sowie als Body ein geeignetes JSON ein
 
 ==== Authentifizierungsplugin: OAuth2 ====
 Zum Zeitpunkt dieses Praxisprojekt wurde das offizielle OAuth2-WordPress-Plugin auf der Github-Seite als nicht funktionierende Beta-Version beschrieben<ref>OAuth 2.0 for WordPress https://github.com/WP-API/OAuth2</ref>. Diese Aussage wurde am 14. Februar 2019 geändert<ref>github-commit "Alter "beta" warning" https://github.com/WP-API/OAuth2/commit/213ad0df428330f14f742fcd6b8ed6520df4d82b</ref>, für mein Projekt dabei allerdings bereits nicht mehr berücksichtigt.
