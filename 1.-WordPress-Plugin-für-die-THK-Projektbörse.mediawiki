@@ -173,11 +173,38 @@ Für den OAuth Authentifizierungsablauf, muss zunächst einmal ein Klient in Wor
 Zum Zeitpunkt dieses Praxisprojekt wurde das offizielle OAuth2-WordPress-Plugin auf der Github-Seite als nicht funktionierende Beta-Version beschrieben<ref>OAuth 2.0 for WordPress https://github.com/WP-API/OAuth2</ref>. Diese Aussage wurde am 14. Februar 2019 geändert<ref>github-commit "Alter "beta" warning" https://github.com/WP-API/OAuth2/commit/213ad0df428330f14f742fcd6b8ed6520df4d82b</ref>, für mein Projekt dabei allerdings bereits nicht mehr berücksichtigt.
 
 ==== Authentifizierungsplugin: OAuth Single Sign On - SSO (OAuth client) ====
-TODO
-[https://wordpress.org/plugins/miniorange-login-with-eve-online-google-facebook/ Link]
+Um WordPress um OAuth2-Funktionalität zu erweitern, kann das Plugin "OAuth Single Sign On - SSO (OAuth client)" benutzt werden. Es ist aus der offiziellen Plugin-Datenbank von WordPress zu beziehen (Link am Ende dieses Abschnitts). Einige Funktionen sind der Bezahlversion vorenthalten. In der kostenlosen Grundversion unterstützt das Plugin lediglich eine Applikation, sowie eingeschränktes Attribut-Mapping und keine Rollen-Mappings.
+
+===== Konfiguration =====
+In Keycloak muss ein Client vom "Access-Type" "Confidential" angelegt werden: 
+
+[[https://i.ibb.co/9Zq0434/kc-config1.png]]
+
+Außerdem ist noch die Redirect-URI zu WordPress anzugeben:
+
+[[https://i.ibb.co/1ZNGNf0/kc-config2.png]]
+
+Die Seite kann nun gespeichert werden. Daraufhin erscheint die Registrierkarte "Credentials" am oberen Bildschirmrand. In dieser Registrierkarte wählt man nun den Client Authenticator "Client-Id and Secret" aus und erhält das Geheimnis das wir später für die Konfiguration des WordPress-OAuth-Plugins benötigen. In der Registrierkarte "Roles" ist nun noch die Rolle "user" hinzuzufügen und zu speichern.
+
+Über das WordPress Dashbord sind jetzt die Einstellungen für das OAuth2-Plugin vorzunehmen:
+Im Menü "miniOrange OAauth" klickt man nun auf "Configure OAuth" und danach auf "Add Application". Die folgenden Einstellungen sind anzupassen:
+
+[[https://i.ibb.co/7VCsk6B/wp-plugin1-config1.png]]
+
+Die Pfade zu den geforderten Endpunkten können der [https://www.keycloak.org/docs/3.0/securing_apps/topics/oidc/oidc-generic.html Keycloak Dokumentation] entnommen werden. 
+Jetzt kann gespeichert werden. Sollten die Eingaben korrekt sein, sollte die Schaltfläche "Test Configuration" jetzt eine Tabelle mit Attributsnamen und Attributswerten des Keycloak Klienten angezeigt werden. Davon sind die Schlüsselnamen (nicht die Werte) für "Email" und "First Name" in das entsprechende Feld der Plugin-Einstellungen einzutragen:
+
+[[https://i.ibb.co/3vYHnJG/wp-plugin1-config2.png]]
+
+Nach dem speichern muss jetzt noch das "miniOrange OAuth Widged" in die Blog-Sidebar gezogen werden. Dafür besucht man die Widgets-Seite von WordPress: Appearance &#8594; Widgets
+
+[https://wordpress.org/plugins/miniorange-login-with-eve-online-google-facebook/ Link zum Plugin]
 
 ==== Authentifizierungsplugin: OpenID Connect Generic ====
-TODO
+Dieses Plugin bietet ähnliche Funktionalität wie das miniOrange Plugin. Bei der Konfiguration kann analog zu dem oben beschriebenen OAuth2-Plugin vorgegangen werden.
+
+Das Einstellungsmenü ist über "Settings" &#8594; "OpenID Connect Client" in WordPress zu erreichen.
+
 [https://wordpress.org/plugins/daggerhart-openid-connect-generic/ Link]
 
 == Implementierung ==
@@ -668,7 +695,7 @@ $keycloak_access_token = extract_keycloak_access_token($token_response);
 $data = wp_remote_post($url, array(
    'headers' => array( 'Content-Type' => 'application/json; charset=utf-8',
                        'Authorization' => 'Bearer ' . $keycloak_access_token),
-   'body' =>  //TODO body goes here
+   'body' =>  // body goes here
    'method' => 'POST'
 ));
 
