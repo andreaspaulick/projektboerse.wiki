@@ -441,5 +441,36 @@ keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*
 <code>keycloak.auth-server-url</code> ist die URL zum Autorisierungsendpunkt von Keycloak, <code>keycloak.realm</code> ist der Name des Realms auf dem der Service laufen soll, <code>keycloak.resource</code> ist der Name des KC-Klienten, <code>keycloak.public-client</code> definiert den Zugangstyp (in diesem Fall handelt es sich um einen öffentlichen Klienten, der ohne Client-Secret angemeldet wird), <code>keycloak.security-constraints[0].authRoles[0]</code> stellt sicher, dass die Anfrage an die entsprechende Ressource nur autorisiert wird, wenn der Aufrufer die Rolle <code>user</code> hat. <code>keycloak.security-constraints[0].securityCollections[0].patterns[0]=/*</code> definiert die geschützte Ressource die durch Keycloak abgesichert sein soll. In diesem Fall sind alle Ressourcen ab dem Wurzel-Endpunkt durch Keycloak geschützt.
 
 === Datenbank ===
+Für die Datenhaltung der Beiträge in diesem Projekt habe ich mich für eine MySQL-Datenbank entschieden. Sie ist schnell und einfach einzurichten, komfortabel mit Spring anzusteuern und erfüllt die geringen Anforderungen durch dieses Projekt problemlos.
+
+Auf die Installation einer MySQL-Datenbank für die verschiedenen Betriebssysteme gehe ich an dieser Stelle nicht ein.
+
+Um eine MySQL-Datenbank in Spring einzubinden, sind folgende Schritte notwendig:
+
+<code>pom.xml</code>
+<source lang=xml>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+</dependency>
+<dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+</dependency>
+</source>
+
+Um die Datenbank einzubinden, müssen folgende Daten festgelegt werden:
+
+<code>application.properties</code>
+<source>
+spring.jpa.hibernate.ddl-auto=update
+spring.datasource.url=jdbc:mysql://localhost:3306/pb_dummy
+spring.datasource.username=myusername
+spring.datasource.password=mypassword
+</source>
+Mit <code>spring.jpa.hibernate.ddl-auto=update</code> wird festgelegt, wie "Hibernate" die DDL erstellt. Mit der Einstellung <code>update</code> vergleicht Hibernate das Objektmodell mit dem Datenbankschema und passt die Tabelle anhand der Differenz an.<ref>Baeldung: Guide on Loading Initial Data with Spring Boot https://www.baeldung.com/spring-boot-data-sql-and-schema-sql</ref> In diesem Modus löscht Hibernate keine Tabellen oder Daten.
+Mit <code>spring.datasource.url</code> wird die URL zu der Datenbank festgelegt. <code>spring.datasource.username</code> und <code>spring.datasource.password</code> sind die Zugangsdaten zur Datenbank.
+
+
 == Einzelnachweise ==
 <references/>
