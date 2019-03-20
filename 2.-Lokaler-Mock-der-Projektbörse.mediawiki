@@ -194,7 +194,7 @@ Listet alle in der Datenbank gespeicherten Beiträge auf. Die Ressource akzeptie
         return after;
     }
 </source>
-Beispielimplentierung um sich nur die Beitragstitel anzeigen zu lassen. Dazu ist es notwendig eine abgewandelte Entität zu definieren, in der nur die Titel definiert sind. Für jedes Element des Post-Objekts wird jetzt nur der Titel in das TitleOnly-Objekts kopiert und zurückgegeben. Die Ressource akzeptiert GET-Anfragen.
+Beispielimplentierung um sich nur die Beitragstitel anzeigen zu lassen. Dazu ist es notwendig eine abgewandelte Entität zu definieren, in der nur die Titel definiert sind. Für jedes Element des Post-Objekts wird jetzt nur der Titel in das TitleOnly-Objekt kopiert und zurückgegeben. Die Ressource akzeptiert GET-Anfragen.
 
 ==== Einzelne Beiträge anhand der ID anzeigen ====
 
@@ -256,7 +256,7 @@ public class HtmlController {
     }
 }
 </source>
-Für den Wurzel-Endpunkt wird die Funktion <code>postsForm</code> aufgerufen, welche ein Model-Objekt definiert über das man Attribute festlegen kann, auf  die die View (via Thymeleaf) zugreifen kann. In disem Fall kann über die Nachricht "addPost" zu Beispiel Instanzen vom Typ "Post" gebildet werden, mittels "posts" können alle Datenbankeinträge gelesen werden und "sendToWp" definiert, ob ein Beitrag auch versendet werden soll. Der Rückgabestring dieser Funktion bezieht sich auf den Namen der HTML-Datei, die im "templates"-Ordner definiert wurde.
+Für den Wurzel-Endpunkt wird die Funktion <code>postsForm</code> aufgerufen, welche ein Model-Objekt definiert über das man Attribute festlegen kann, auf die die View (via Thymeleaf) zugreifen kann. In diesem Fall kann über die Nachricht "addPost" zu Beispiel Instanzen vom Typ "Post" gebildet werden, mittels "posts" können alle Datenbankeinträge gelesen werden und "sendToWp" definiert, ob ein Beitrag auch versendet werden soll. Der Rückgabestring dieser Funktion bezieht sich auf den Namen der HTML-Datei, die im "templates"-Ordner definiert wurde.
 
 In der mit der <code>@PostMapping</code> Annotation markierten Funktion <code>postsSubmit</code> wird der Code ausgeführt, nachdem auf der Thymeleaf-Webseite die "Submit-Schaltfläche" angeklickt wurde. In diesem Fall wird ermittelt ob das "Auch an Projektbörse senden" Häkchen gesetzt wurde um dann die Übermittlung des Projektbeitrags an WordPress zu vollziehen (hier per <code>httpPost</code> und Basic-Authentication). Das persistieren der Daten geschieht mittels <code>postRepository.save(posts);</code>. Die Seite kann am einfachsten neu geladen werden, indem man den String <code>redirect:</code> zurück gibt. Somit werden eventuell neue Beiträge direkt angezeigt.
 
@@ -361,7 +361,7 @@ In der mit der <code>@PostMapping</code> Annotation markierten Funktion <code>po
 </html>
 </source>
 Die View ist ein durch Thymeleaf erweitertes HTML-Dokument. Es ermöglicht dem Benutzer ein Projekt einzugeben, Projekte an WordPress zu versenden, sowie alle bisherigen Projekte in Tabellenform anzusehen. Thymeleaf übernimmt dabei die Vermittlung zwischen View und Controller: die spezielle Thymeleaf-Notation ist prinzipiell die HTML-Syntax mit vorangestelltem <code>th:</code> gefolgt von der im <code>HtmlController</code> definierten Nachricht. Über diese Nachricht hat man Zugriff auf die dahinterstehenden Java-Methoden der Instanz. Beispielsweise kann man durch ein Eingabefeld mittels <code><input type="text" th:field="*{addPost.title}" [...]</code> den im Textfeld eingegebenen String im "title" Attribut der Posts-Instanz (wie im HtmlController definiert) speichern, sobald die Submit-Schaltfläche betätigt wurde.
-Der Inhalt der Multi-Dopbox wird hier über die API der Projektbörse mittels JQuery-Script ermittelt.
+Der Inhalt der Multi-Dropbox wird hier über die API der Projektbörse mittels jQuery-Script ermittelt.
 === Model ===
 Die Entität, die die Datenstruktur die im View angezeigt wird beschreibt, ist hier Hauptsächlich in der Posts-Klasse definiert:
 
@@ -408,7 +408,7 @@ public class Posts implements Comparable<Posts>{
 </source>
 Für das Praxisprojekt sind hier neben den Standard-Attributen (Titel, Inhalt, Status) zusätzliche, mögliche Beispieldaten eines Projekt-Posts definiert, um verschiedene Datentypen zu testen. Die Klasse implementiert das Interface <code>Comparable</code> und somit auch die Methode <code>compareTo</code> welche die Vergleichslogik enthält, um die auf der HTML-Seite angezeigte Tabelle absteigend nach ID zu sortieren.
 === Keycloak ===
-Soll der Zugriff auf die Projektbörse durch Keycloak geschützt sein, so ist es notwendig die Anwendung für Keycloak zu registrieren. Es sei hier angenommen, dass ein einsatzbereiter Keycloak-Server bereits installiert ist (in diesem Fall habe ich einen lokalen Server zu Testzwecken installiert und eingerichtet) sowie ein Client für diesen Service korrekt eingerichtet ist. Im folgenden wird beschrieben, wie man eine Spring-Boot Anwendung bei Keycloak registriert.
+Soll der Zugriff auf die Projektbörse durch Keycloak geschützt sein, so ist es notwendig die Anwendung für Keycloak zu registrieren. Es sei hier angenommen, dass ein einsatzbereiter Keycloak-Server bereits installiert ist (in diesem Fall habe ich einen lokalen Server zu Testzwecken installiert und eingerichtet) sowie ein Client für diesen Service korrekt eingerichtet ist. Im Folgenden wird beschrieben, wie man eine Spring-Boot Anwendung bei Keycloak registriert.
 
 ==== Abhängigkeiten ====
 <code>pom.xml</code>
