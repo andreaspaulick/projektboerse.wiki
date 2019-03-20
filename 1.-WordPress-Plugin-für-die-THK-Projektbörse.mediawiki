@@ -68,7 +68,7 @@ PSSO ist das Hochschul-Informations-Service-Portal der TH Köln. Es handelt sich
 HOPS steht für "Hochschul-Planungs-System" und wurde TH-intern von Prof. Dr. Heide Faeskorn-Woyke und Andre Kaspers entwickelt. HOPS ist eine Datenbank die mittels Relationen die Beziehungen zwischen den verschiedenen, an der TH relevanten Daten (Module, Räume, Dozenten, Semester, Studiengang etc.) abbildet. Daraus können beispielsweise Stundenpläne, Raumpläne generiert werden. HOPS bietet APIs an, die auch von der Projektbörse genutzt werden können.
 
 === Auswahl des geeigneten Systems ===
-Aufgrund der hohen Nutzungsrate, der Open-Source-Lizens, der Möglichkeit die Programmfunktionalität durch Plugins zu erweitern, sowie dem Umstand, dass in einem zeitlich begrenzten Praxisprojekt nicht alle Systeme berücksichtigt werden können, habe ich mich hier nach Rücksprache mit meinem betreuenden Professor auf die Entwicklung einer geeigneten Softwarelösung für '''WordPress''' beschränkt.
+Aufgrund der hohen Nutzungsrate, der Open-Source-Lizenz, der Möglichkeit die Programmfunktionalität durch Plugins zu erweitern, sowie dem Umstand, dass in einem zeitlich begrenzten Praxisprojekt nicht alle Systeme berücksichtigt werden können, habe ich mich hier nach Rücksprache mit meinem betreuenden Professor auf die Entwicklung einer geeigneten Softwarelösung für '''WordPress''' beschränkt.
 
 == Analyse des WordPress Ökosystem ==
 === Projekt Grundidee ===
@@ -99,7 +99,7 @@ Die Einstellungen der Art der Beitragslinks hat direkte Auswirkung auf die URL z
 !Standard
 !Pretty Permalinks
 |-
-!Einstigspunkt
+!Einstiegspunkt
 |[http://localhost/?rest_route=/]
 |[http://localhost/wp-json/]
 |-
@@ -159,12 +159,12 @@ Unter dem Punkt "authentication" → "oauth1" sollten jetzt 3 Links (request/aut
 ===== Schlüssel erzeugen: allgemeiner Ablauf =====
 Für den OAuth Authentifizierungsablauf, muss zunächst einmal ein Klient in WordPress erstellt werden. Als WordPress Administrator kann im Dashbord dazu wie folgt vorgegangen werden:
 # Users → Applications → "Add New"
-# wähle einen Klientennamen, eine Beschreibung (optional) und eine Callback-URL (wird bei Erzeugung der temporären Zugangsdaten benötigt)
+# wähle einen Klienten-Namen, eine Beschreibung (optional) und eine Callback-URL (wird bei Erzeugung der temporären Zugangsdaten benötigt)
 # nach Abschluss erhält man einen Klienten-Schlüssel und ein Klient-Geheimnis welche die Grundlage zur Erstellung einen Zugangstoken bilden
 # um ein temporäres Schlüsselpaar zu erhalten, wird ein POST auf die Request-URL (<code>.../oauth1/request</code>) von WordPress mit dem aus dem vorigen Schritt erhaltenen Klient-Schlüssel und Klient-Geheimnis im Request-Header ausgeführt. Als Antwort erhalten wie die temporären Zugangsdaten (oauth_token, oauth_token_secret).
 # oauth_token und oauth_token_secret müssen nun an den Autorisierungs-Endpunkt von WordPress gesendet werden. Hier dazu ein Beispiel: <code>http://localhost/wordpress/oauth1/authorize?oauth_token=5FNKorhbeeB3OOuZYIdZ8Fsb&oauth_token_secret=FgcO4L4mjDnooggL3kC57bsfApjsWaUctApmYHF0kT7H8KOp</code>
-# im folgenden wird der Klient durch den Benutzer autorisiert und man erhält das "Verifizierungstoken"
-# das Verifizierungstoken aus vorherigem Schritt übergeben wir der <code>.../oauth1/access</code> URL von Wordpress als Parameter. Weiterhin geben wir als "Consumer Key" und "Consumer Secret" unsere in WordPress erhaltenen Token, und für "Access Token" und "Token Secret" die in Schritt 1 erhaltenen, temporären Token im Autorisierungs-Header des folgenden Requests ein und führen ein "POST" aus
+# im Folgenden wird der Klient durch den Benutzer autorisiert und man erhält das "Verifizierungstoken"
+# das Verifizierungstoken aus dem vorherigen Schritt übergeben wir der <code>.../oauth1/access</code> URL von Wordpress als Parameter. Weiterhin geben wir als "Consumer Key" und "Consumer Secret" unsere in WordPress erhaltenen Token, und für "Access Token" und "Token Secret" die in Schritt 1 erhaltenen, temporären Token im Autorisierungs-Header des folgenden Requests ein und führen ein "POST" aus
 # als Antwort erhalten wir nun unser permanentes Zugangstoken (Access-Token)
 # nach dem vorherigen Schritt verlieren die temporären Token ihre Gültigkeit. Daher muss der Autorisierungsfluss komplett neu gestartet werden, sollte bis dahin ein Fehler im Ablauf aufgetreten sein
 # mittels des permanenten Zugriffstoken können wir nun zum Beispiel Posts in WordPress über die REST Schnittstelle erzeugen. Dazu geben wir im Autorisierungs-Header den Consumer Key+Secret, unser permanentes Zugriffstoken + Secret, sowie als Body ein geeignetes JSON ein
@@ -284,7 +284,7 @@ und sendet das JSON letztendlich mittels der WP-Funktion <code>wp_remote_post()<
             ));
 </source>
 === Projekt-Metadaten erfassen ===
-Projekte zeichnen sich durch bestimmte Eigenschaften aus. Manche Teilen sie sich mit normalen WordPress-Beiträgen (z.B. "Titel", "Inhalt" und "Status"), andere wiederum sind eher Projektspezifisch (z.B. "Teilnehmerzahl", "Starttermin", "Modul", "Studiengang" etc.).
+Projekte zeichnen sich durch bestimmte Eigenschaften aus. Manche teilen sie sich mit normalen WordPress-Beiträgen (z.B. "Titel", "Inhalt" und "Status"), andere wiederum sind eher Projektspezifisch (z.B. "Teilnehmerzahl", "Starttermin", "Modul", "Studiengang" etc.).
 Da WordPress die Anforderung an TH-Projektbeiträge nicht unterstützt, werden die zusätzlichen Anforderungen hier durch sogenannte Metaboxen realisiert. Metaboxen können den eigenen Anforderungen nach modelliert werden. Der Vorteil von Metaboxen ist, dass die PHP-Kerndateien wie zum Beispiel der Beitragseditor nicht verändern werden muss. Metaboxen können in verschiedene Bereiche der Benutzeroberfläche eingefügt werden.
 
 Eine Metabox definieren:
@@ -420,7 +420,7 @@ Um die Meta-Keys auszulesen wird die Funktion <code>get_post_meta()</code> benut
 <source lang=php>
 get_post_meta($post->ID, '_pb_wporg_meta_key1', true),
 </source>
-Der erste Parameter bezieht sich auf den aktuellen Beitrag, der zweite Parameter gibt den Namen des gewünschten Meta-Schlüssels an und der dritte Parameter besagt, dass der es sich um einen einzelnen Wert handelt (bei "false" wird ein Array mit allen für den Schlüssel gespeicherten Werten zurückgegeben).
+Der erste Parameter bezieht sich auf den aktuellen Beitrag, der zweite Parameter gibt den Namen des gewünschten Meta-Schlüssels an und der dritte Parameter besagt, dass es sich um einen einzelnen Wert handelt (bei "false" wird ein Array mit allen für den Schlüssel gespeicherten Werten zurückgegeben).
 
 === Beiträge als Projekte auszeichnen ===
 Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzuzufügen, die zwei Zustände unterschied: "An" und "Aus". Wurde die Schaltfläche aktiviert, so wurde der Beitrag als Projekt ausgezeichnet und an die Projektbörse gesandt. Dies hatte diverse Nachteile:
@@ -430,7 +430,7 @@ Zu Beginn des Projektes war die Idee dem Beitragseditor eine Schaltfläche hinzu
 
 Aus den soeben genannten Gründen wurde die abgeschlossene Umsetzung der "Projektauszeichnung eines Beitrages durch die JavaScript Schaltfläche" verworfen, und durch eine Checkbox in der Metabox ersetzt. Vorteilhaft daran ist, dass die Metabox nur einmal definiert werden muss, sie aber unabhängig vom dem durch den Benutzer verwendeten Beitragseditor funktioniert.
 
-Der Vollständigkeit halber hier die Implementierung einer TinyMCE-Schaltfläche innerhalb des WordPress-Beitragsditorfensters:
+Der Vollständigkeit halber hier die Implementierung einer TinyMCE-Schaltfläche innerhalb des WordPress-Beitragseditorfensters:
 
 Deaktivierung des Gutenberg-Editors (falls dieser in WordPress Versionen >=5.0 verwendet wird):
 
@@ -605,7 +605,7 @@ Dies hat allerdings auch zur Folge, dass in den Beitrag eingebettete Bilder nich
 
 === OpenID-Connect geschützte Server ===
 Auf lange Sicht sollen alle an der TH existierenden Dienste durch eine Single-Sign-On Lösung geschützt werden. Dazu soll [https://www.keycloak.org/ Keycloak] verwendet werden. Aus diesem Grund soll das WordPress-Plugin fähig sein, mit dieser Autorisierungstechnologie umzugehen.
-Aktuell werden die Benutzer-Zugangsdaten sowie der Klientnamen und der OpenID-Connect Token-Endpoint in den Plugin-Einstellungen hinterlegt. Wird die OIDC-Funktion aktiviert, so versucht das Plugin sich am Token-Endpoint von Keycloak zu autorisieren, um im Austausch ein Zugangstoken zu erlangen. Dieses Zugangstoken wird dann bei jeder Anfrage an die durch OIDC geschützte Projektbörse im Header mitgegeben. Somit ist es möglich, auf die geschützten Bereiche des Servers zuzugreifen.
+Aktuell werden die Benutzer-Zugangsdaten sowie der Klient-Name und der OpenID-Connect Token-Endpoint in den Plugin-Einstellungen hinterlegt. Wird die OIDC-Funktion aktiviert, so versucht das Plugin sich am Token-Endpoint von Keycloak zu autorisieren, um im Austausch ein Zugangstoken zu erlangen. Dieses Zugangstoken wird dann bei jeder Anfrage an die durch OIDC geschützte Projektbörse im Header mitgegeben. Somit ist es möglich, auf die geschützten Bereiche des Servers zuzugreifen.
 
 Es sei hier noch angemerkt, dass die offizielle Testinstanz der Projektbörse zum Zeitpunkt dieses Projekts noch keinerlei Autorisierungsmechanismen implementiert hat. Aus diesem Grund wurde für dieses Projekt eine Projektbörse mit den elementarsten Funktionen nachgebildet.<ref>Dummy Projektbörse auf Github https://github.com/andreaspaulick/dummyProjektboerse</ref> Eine Unterstützung für Keycloak ist vorhanden.
 
@@ -769,7 +769,7 @@ add_action( 'admin_post_tokencheck534547', 'tokencheck534547_test' );
 </source>
 die Tokencheck-Funktion <code>tokencheck534547_test</code> ausgeführt, und dessen Rückgabewert in dem JavaScript-Popup dargestellt.
 
-<code>pp_options.php:</code>
+<code>pb_options.php:</code>
 <source lang=php>
 unction tokencheck534547_test() {
 
@@ -832,7 +832,7 @@ Um Interaktions-Elemente hinzuzufügen, starten wir eine Funktion mit der Aktion
 <code>pb_settings_input</code> bezieht sich auf die vorher definierte Einstellungsgruppe (wie in <code>settings_fields</code>) und <code>pb_api_url</code> ist der Name der Einstellung.
 ----
 ===== add_settings_section =====
-<code>add_settings_section(<id>, <title>, <callback>, <page>);</code> definiert einen konkreten Abschnitt zu den Einstellungen. Alle Elemente/Felder die in diesen Abschnitt hinein sollen, müssen die ID dieses Abschnittes angeben. Die Funktion <code>add_settings_section</code> muss für jeden Abschnitt nur einmalig angegeben werden.
+<code>add_settings_section(<id>, <title>, <callback>, <page>);</code> definiert einen konkreten Abschnitt zu den Einstellungen. Alle Elemente/Felder die in diesen Abschnitt hineinsollen, müssen die ID dieses Abschnittes angeben. Die Funktion <code>add_settings_section</code> muss für jeden Abschnitt nur einmalig angegeben werden.
 
 '''id:''' ist der Name des Abschnitts. Auf diesen Namen bezieht man sich, wenn eine Funktion einem Abschnitt zugeordnet wird
 
@@ -878,7 +878,7 @@ Hier wird die URL zur Projektbörse-API gespeichert. Mit <code>$options = get_op
 Danach wird das Input-Element definiert. Wie im Beispiel muss <code>id</code> den Schlüsselnamen enthalten, <code>name</code> muss den Namen des Einstellungsarrays haben und auf den Schlüsselnamen verweisen. Um den bisher gespeicherten Eintrag anzuzeigen, lädt man unter <code>value</code> den entsprechenden Eintrag den wir vorher in <code>$options</code> gespeichert haben.
 
 == Ausblick ==
-Mit dem Abschluss dieses Projekts steht die Kernfunktionalität des WordPress Plugins. Das Plugin erfüllt die an das Projekt gestellten Anforderungen. Es sind jedoch noch weitere Merkmale denkbar, die die Benutzbarkeit und den Funktionsumfang verbessern können. Es sollen die Projekt-Metadaten nicht nur in der Projektbörse innerhalb der Beiträge angezeigt werden, sondern auch in WordPress. Außerdem soll klar werden, um welche Projektart es sich handelt (Praxisprojekt/Bachelorarbeit/Masterarbeit). Die wichtigste Erweiterung soll jedoch eine Art Synchronisationsmöglichkeit sein: es soll möglich sein, Projekte unter bestimmten Bedingungen aus der Projektbörse zu importieren. Weiterhin soll möglich sein, eigene Projekte aus WordPress (und gegebenenfalls aus der Projektbörse) gleichzeitig zu löschen.
+Mit dem Abschluss dieses Projekts steht die Kernfunktionalität des WordPress Plugins. Das Plugin erfüllt die an das Projekt gestellten Anforderungen. Es sind jedoch noch weitere Merkmale denkbar, die die Benutzbarkeit und den Funktionsumfang verbessern können. Es sollen die Projekt-Metadaten nicht nur in der Projektbörse innerhalb der Beiträge angezeigt werden, sondern auch in WordPress. Außerdem soll klarwerden, um welche Projektart es sich handelt (Praxisprojekt/Bachelorarbeit/Masterarbeit). Die wichtigste Erweiterung soll jedoch eine Art Synchronisationsmöglichkeit sein: es soll möglich sein, Projekte unter bestimmten Bedingungen aus der Projektbörse zu importieren. Weiterhin soll möglich sein, eigene Projekte aus WordPress (und gegebenenfalls aus der Projektbörse) gleichzeitig zu löschen.
 
 Mit diesen Verbesserungen soll sich die an dieses Projekt anschließende Bachelorarbeit befassen.
 
